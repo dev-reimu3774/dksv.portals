@@ -11,22 +11,22 @@
     button:hover { background: #3367D6; }
     #portal { display: none; text-align: left; }
     .portal-header { border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .header-actions { display: flex; align-items: center; gap: 8px; position: relative; }
-    .logout-btn { background: #718096; padding: 8px 16px; font-size: 14px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; position: relative; flex-shrink: 0; }
+    .logout-btn { background: #718096; padding: 8px 14px; font-size: 14px; white-space: nowrap; flex-shrink: 0; }
     .logout-btn:hover { background: #5a6577; }
-    .menu-btn { background: #edf2f7; color: #2d3748; padding: 8px 12px; font-size: 16px; line-height: 1; border: 1px solid #cbd5e0; }
+    .menu-btn { background: #edf2f7; color: #2d3748; padding: 8px 12px; font-size: 16px; line-height: 1; border: 1px solid #cbd5e0; flex-shrink: 0; }
     .menu-btn:hover { background: #e2e8f0; }
     .dropdown-menu { display: none; position: absolute; top: 44px; right: 0; width: 250px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); z-index: 20; overflow: hidden; }
     .dropdown-menu.open { display: block; }
-    .menu-item { display: block; width: 100%; text-align: left; background: transparent; color: #2d3748; font-size: 14px; font-weight: bold; padding: 11px 14px; border-radius: 0; border-bottom: 1px solid #f1f5f9; }
+    .menu-item { display: block; width: 100%; text-align: left; background: transparent; color: #2d3748; font-size: 14px; font-weight: bold; padding: 11px 14px; border-radius: 0; border-bottom: 1px solid #f1f5f9; box-sizing: border-box; text-decoration: none; }
     .menu-item:last-child { border-bottom: none; }
     .menu-item:hover { background: #f8fafc; color: #2b6cb0; }
-    .card { display: block; text-decoration: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin-bottom: 12px; color: #2b6cb0; font-weight: bold; }
+    .card { display: block; text-decoration: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin-bottom: 12px; color: #2b6cb0; font-weight: bold; cursor: pointer; }
     .tool-panel { display: none; margin-top: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
     .tool-panel.active { display: block; }
-    .tool-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .tool-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .tool-header h4 { margin: 0; font-size: 15px; color: #1a202c; }
-    .close-tool-btn { background: #e2e8f0; color: #2d3748; padding: 4px 10px; font-size: 12px; }
+    .close-tool-btn { background: #e2e8f0; color: #2d3748; padding: 4px 10px; font-size: 12px; white-space: nowrap; }
     .close-tool-btn:hover { background: #cbd5e0; }
     .tool-form { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .tool-form input { flex: 1; min-width: 140px; padding: 8px 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; }
@@ -34,11 +34,16 @@
     .item-list { list-style: none; padding: 0; margin: 0; }
     .item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 14px; }
     .todo-done { text-decoration: line-through; color: #a0aec0; }
-    .del-btn { background: #e53e3e; padding: 4px 9px; font-size: 12px; }
+    .del-btn { background: #e53e3e; padding: 4px 9px; font-size: 12px; white-space: nowrap; }
     .del-btn:hover { background: #c53030; }
     .item-link { color: #2b6cb0; font-weight: bold; text-decoration: none; }
     .item-link:hover { text-decoration: underline; }
     .item-meta { font-size: 12px; color: #718096; }
+    .rules-content { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px; font-size: 13.5px; line-height: 1.7; color: #2d3748; white-space: pre-wrap; }
+    .rules-content h1 { font-size: 18px; margin: 6px 0; color: #1a202c; }
+    .rules-content h2 { font-size: 14px; margin: 4px 0 12px; color: #e53e3e; }
+    .rules-content h3 { font-size: 15px; margin: 14px 0 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; color: #2b6cb0; }
+    .rules-content p { margin: 0 0 8px; }
   </style>
 </head>
 <body>
@@ -64,13 +69,52 @@
           <button type="button" class="menu-item" data-tool="files" role="menuitem">📁 ファイル共有</button>
           <button type="button" class="menu-item" data-tool="todos" role="menuitem">✅ タスク管理（todoリスト）</button>
           <button type="button" class="menu-item" data-tool="notices" role="menuitem">📢 運営連絡</button>
+          <button type="button" class="menu-item" data-tool="rules" role="menuitem">📋 運営ルール（規約）</button>
         </div>
       </div>
     </div>
 
-    <a href="#" class="card">📁 共有ドライブ（マニュアル・企画書）</a>
+    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="card">📁 共有ドライブ（マニュアル・企画書）</a>
     <a href="https://panel.mczero.net/" target="_blank" rel="noopener noreferrer" class="card">🖥️ マイクラサーバー管理パネル</a>
-    <a href="#" class="card">📋 運営ルール・連絡事項</a>
+    <a href="#tool-rules" class="card" id="open-rules-card">📋 運営ルール・連絡事項</a>
+
+    <!-- 運営ルール（規約）パネル -->
+    <div id="tool-rules" class="tool-panel">
+      <div class="tool-header">
+        <h4>📋 運営ルール・連絡事項（サーバー規約）</h4>
+        <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
+      </div>
+      <div class="rules-content">
+        <p>@everyone</p>
+        <h1>だいこんサーバー規約</h1>
+        <h2>下記のサーバー規約にご同意いただけない場合は、参加せずに、速やかに退出してください。</h2>
+
+        <h3>Discordサーバー規約</h3>
+        <p>１・ルール違反行為や、安全を脅かされるように感じる場面を見かけたら、モデレーターまたは管理者にご報告ください。<br>
+２・年齢制限のあるコンテンツやわいせつなコンテンツは禁止されています。これには裸体・性行為・ハードな暴力シーンなどを描いた文章・画像・リンク、そのほか見た人を不快にさせる露骨なコンテンツが含まれます。<br>
+３・当サーバーではひなグローバルチャットを導入しています。このグローバルチャット内でのルール・規約にご同意いただいた上でご利用ください。<br>
+４・当サーバーでは安全なサーバーにすることを心がけております。上記規約１・２にご同意いただけない場合はご参加をご遠慮ください。<br>
+５・身分を当サーバーで紹介等を行った場合は、サーバー管理者・オーナーは一切責任を追うことは不可能です。ご了承ください。<br>
+６・こちらのサーバーでは連携等を行っておりますが、もし、荒らしなどのサーバーでしたら連携は不可能です。<br>
+７・もし、喧嘩などの行為が発覚した場合は、サーバー主または管理者・モデレーターの指示等に従っていただけますようお願い申し上げます。</p>
+
+        <h3>Minecraftサーバー規約</h3>
+        <p>１・当サーバーではJAVA・統合版クロス参加システムを導入しております。統合版は多少のラグがあります。ご了承ください。<br>
+２・当サーバーの禁止行為<br>
+  I X-Layなどのチート行為<br>
+  II 他のプレイヤー等が不利になる行為<br>
+  III サーバーチャットの中で他のプレイヤーが不快に思う発言<br>
+  IV 他プレイヤーが作成した建造物または技術等を破壊・改変行為<br>
+  上記のI II III IVにご同意いただけない場合は参加をご遠慮していただいております。ご了承ください。<br>
+３・Minecraftの利用規約のご同意願います。もし、ご同意いただけない場合は参加をご遠慮いただいております。<br>
+４・当サーバーは、Minecraftサーバーにご参加の際に、Microsoft社のゲーマータグが必要になります。もし、お持ちでない場合は、Microsoftアカウントを作成いただけますと幸いです。<br>
+５・ＩＰが漏洩した際、漏洩させた犯人・そこから参加した方には処罰を与える可能性があります<br>
+６・このマインクラフトサーバーへ参加の際は、必ず公式のだいこんサーバーへ参加していることを条件としています。<br>
+上記のMinecraft、Discordサーバー規約にご同意いただける方は、他チャンネルでの認証をお願いしております。</p>
+
+        <p style="text-align: right; color: #718096; margin-top: 12px;">（制定 2026/10/08 12:00 付）</p>
+      </div>
+    </div>
 
     <!-- ファイル共有パネル -->
     <div id="tool-files" class="tool-panel">
@@ -141,6 +185,7 @@
     });
 
     const toolPanels = {
+      rules: document.getElementById("tool-rules"),
       files: document.getElementById("tool-files"),
       todos: document.getElementById("tool-todos"),
       notices: document.getElementById("tool-notices")
@@ -152,10 +197,18 @@
       });
       hamburgerMenu.classList.remove("open");
       hamburgerBtn.setAttribute("aria-expanded", "false");
+      if (toolPanels[toolName]) {
+        toolPanels[toolName].scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     }
 
     document.querySelectorAll("[data-tool]").forEach((btn) => {
       btn.addEventListener("click", () => openTool(btn.dataset.tool));
+    });
+
+    document.getElementById("open-rules-card").addEventListener("click", (e) => {
+      e.preventDefault();
+      openTool("rules");
     });
 
     document.querySelectorAll("[data-close-tool]").forEach((btn) => {
