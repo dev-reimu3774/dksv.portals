@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>だいこんサーバー 運営ログイン</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 50px 20px; background: #f4f6f9; color: #333; }
+    .box { background: #fff; padding: 30px; border-radius: 12px; max-width: 500px; margin: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    button { padding: 12px 24px; font-size: 16px; cursor: pointer; background: #4285F4; color: white; border: none; border-radius: 6px; font-weight: bold; }
+    button:hover { background: #3367D6; }
+    #portal { display: none; text-align: left; }
+    .portal-header { border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logout-btn { background: #718096; padding: 8px 16px; font-size: 14px; }
+    .logout-btn:hover { background: #4a5568; }
+    .card { display: block; text-decoration: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin-bottom: 12px; color: #2b6cb0; font-weight: bold; }
+    .card:hover { border-color: #3182ce; background: #ebf8ff; }
+  </style>
+</head>
+<body>
+
+  <!-- ログイン画面 -->
+  <div id="login-box" class="box">
+    <h2>だいこんサーバー 運営ログイン</h2>
+    <p style="color: #666; font-size: 14px;">許可された Google アカウントでログインしてください</p>
+    <button id="login-btn">Google でログイン</button>
+    <p id="error-msg" style="color: #e53e3e; font-size: 14px; margin-top: 15px;"></p>
+  </div>
+
+  <!-- ログイン後に表示される運営ポータル -->
+  <div id="portal" class="box">
+    <div class="portal-header">
+      <div>
+        <h3 style="margin: 0;">だいこんサーバー 運営ポータル</h3>
+        <span style="font-size: 13px; color: #666;">ログイン中: <strong id="user-name"></strong></span>
+      </div>
+      <button id="logout-btn" class="logout-btn">ログアウト</button>
+    </div>
+
+    <!-- ここに運営用リンクを追加していきます -->
+    <a href="#" class="card">📁 共有ドライブ（マニュアル・企画書）</a>
+    <a href="#" class="card">🖥️ マイクラサーバー管理パネル</a>
+    <a href="#" class="card">📋 運営ルール・連絡事項</a>
+  </div>
+
+  <!-- Firebase SDK の読み込み -->
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://gstatic.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAePa8Mjvp4TstGl5LSj3nnug8uveWjzMo",
+      authDomain: "https://firebaseapp.com",
+      projectId: "dksv-47636",
+      storageBucket: "dksv-47636.firebasestorage.app",
+      messagingSenderId: "525900196089",
+      appId: "1:525900196089:web:817b4db68562864d661a28",
+      measurementId: "G-3EY4MQQ9RF"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    // ★ここにログインを許可する運営メンバーのアドレスを追加してください
+    const allowedEmails = [
+      "daikonsv@gmail.com",
+      "staff1@mc-daikonsv.f5.si"
+    ];
+
+    document.getElementById("login-btn").addEventListener("click", () => {
+      document.getElementById("error-msg").textContent = "";
+      signInWithPopup(auth, provider).catch((error) => {
+        document.getElementById("error-msg").textContent = "ログインエラー: " + error.message;
+      });
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        if (allowedEmails.includes(user.email)) {
+          document.getElementById("login-box").style.display = "none";
+          document.getElementById("portal").style.display = "block";
+          document.getElementById("user-name").textContent = user.displayName + " (" + user.email + ")";
+        } else {
+          signOut(auth);
+          document.getElementById("error-msg").textContent = "このアカウント（" + user.email + "）にはアクセス権限がありません。";
+        }
+      } else {
+        document.getElementById("login-box").style.display = "block";
+        document.getElementById("portal").style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
