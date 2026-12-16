@@ -3,94 +3,756 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>だいこんサーバー 運営ログイン</title>
+  <title>だいこんサーバー 運営ポータル</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 50px 20px; background: #f4f6f9; color: #333; }
-    .box { background: #fff; padding: 30px; border-radius: 12px; max-width: 500px; margin: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    button { padding: 12px 24px; font-size: 16px; cursor: pointer; background: #4285F4; color: white; border: none; border-radius: 6px; font-weight: bold; }
-    button:hover { background: #3367D6; }
-    #portal { display: none; text-align: left; }
-    .portal-header { border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .header-actions { display: flex; align-items: center; gap: 8px; position: relative; flex-shrink: 0; }
-    .logout-btn { background: #718096; padding: 8px 14px; font-size: 14px; white-space: nowrap; flex-shrink: 0; }
-    .logout-btn:hover { background: #5a6577; }
-    .menu-btn { background: #edf2f7; color: #2d3748; padding: 8px 12px; font-size: 16px; line-height: 1; border: 1px solid #cbd5e0; flex-shrink: 0; }
-    .menu-btn:hover { background: #e2e8f0; }
-    .dropdown-menu { display: none; position: absolute; top: 44px; right: 0; width: 250px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); z-index: 20; overflow: hidden; }
-    .dropdown-menu.open { display: block; }
-    .menu-item { display: block; width: 100%; text-align: left; background: transparent; color: #2d3748; font-size: 14px; font-weight: bold; padding: 11px 14px; border-radius: 0; border-bottom: 1px solid #f1f5f9; box-sizing: border-box; text-decoration: none; }
-    .menu-item:last-child { border-bottom: none; }
-    .menu-item:hover { background: #f8fafc; color: #2b6cb0; }
-    .card { display: block; text-decoration: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin-bottom: 12px; color: #2b6cb0; font-weight: bold; cursor: pointer; }
-    .tool-panel { display: none; margin-top: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
-    .tool-panel.active { display: block; }
-    .tool-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
-    .tool-header h4 { margin: 0; font-size: 15px; color: #1a202c; }
-    .close-tool-btn { background: #e2e8f0; color: #2d3748; padding: 4px 10px; font-size: 12px; white-space: nowrap; }
-    .close-tool-btn:hover { background: #cbd5e0; }
-    .tool-form { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tool-form input { flex: 1; min-width: 140px; padding: 8px 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; }
-    .add-btn { padding: 8px 14px; font-size: 13px; }
-    .item-list { list-style: none; padding: 0; margin: 0; }
-    .item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 14px; }
-    .todo-done { text-decoration: line-through; color: #a0aec0; }
-    .del-btn { background: #e53e3e; padding: 4px 9px; font-size: 12px; white-space: nowrap; }
-    .del-btn:hover { background: #c53030; }
-    .item-link { color: #2b6cb0; font-weight: bold; text-decoration: none; }
-    .item-link:hover { text-decoration: underline; }
-    .item-meta { font-size: 12px; color: #718096; }
-    .rules-content { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px; font-size: 13.5px; line-height: 1.7; color: #2d3748; white-space: pre-wrap; }
-    .rules-content h1 { font-size: 18px; margin: 6px 0; color: #1a202c; }
-    .rules-content h2 { font-size: 14px; margin: 4px 0 12px; color: #e53e3e; }
-    .rules-content h3 { font-size: 15px; margin: 14px 0 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; color: #2b6cb0; }
-    .rules-content p { margin: 0 0 8px; }
+    :root {
+      --sidebar-top: #092c5c;
+      --sidebar-bottom: #2b7a9b;
+      --sidebar-active: rgba(255, 255, 255, 0.14);
+      --header-bg: #0f3564;
+      --page-bg: #eef2f6;
+      --card-bg: #ffffff;
+      --text-main: #222831;
+      --text-sub: #5c6773;
+      --border-light: #d6dde5;
+      --accent-blue: #164b8a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "UD デジタル 教科書体 NP-R", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--page-bg);
+      color: var(--text-main);
+    }
+
+    /* ログイン画面 */
+    #login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--sidebar-top), var(--sidebar-bottom));
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 34px 28px;
+      border-radius: 8px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      border-top: 5px solid var(--accent-blue);
+    }
+
+    .login-box h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--sidebar-top);
+    }
+
+    .login-btn {
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #4285F4;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      margin-top: 8px;
+    }
+
+    .login-btn:hover {
+      background: #3367D6;
+    }
+
+    /* 管理画面レイアウト（WiMAX管理画面風） */
+    #portal {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* 左サイドバー */
+    .sidebar {
+      width: 235px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, var(--sidebar-top) 0%, #16527d 52%, var(--sidebar-bottom) 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+    }
+
+    .sidebar-brand {
+      padding: 16px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.14);
+    }
+
+    .sidebar-brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: normal;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-item-btn,
+    .nav-item-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f0f6fc;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .nav-item-btn:hover,
+    .nav-item-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-item-btn.active {
+      background: var(--sidebar-active);
+      border-left: 4px solid #7dd3fc;
+      padding-left: 14px;
+    }
+
+    .sub-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .sub-nav button {
+      width: 100%;
+      padding: 9px 18px 9px 30px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #dbeafe;
+      font-family: inherit;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sub-nav button:hover,
+    .sub-nav button.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .sidebar-footer {
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .sidebar-btn {
+      flex: 1;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: bold;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sidebar-logout {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .sidebar-logout:hover {
+      background: #cbd5e1;
+    }
+
+    .sidebar-menu-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .sidebar-menu-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* 右側メイン領域 */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .breadcrumb strong {
+      font-size: 14px;
+      display: block;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .content-container {
+      padding: 22px 26px 40px;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* 2カラムグリッド（WiMAXステータス画面風） */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .section-heading {
+      font-size: 19px;
+      font-weight: normal;
+      color: #1f2937;
+      margin: 0 0 14px;
+    }
+
+    /* テーブル風ステータスカード */
+    .status-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .status-row {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      border-bottom: 1px solid #e6ecf2;
+      font-size: 13.5px;
+    }
+
+    .status-row:last-child {
+      border-bottom: none;
+    }
+
+    .status-label {
+      padding: 11px 14px;
+      color: var(--text-sub);
+      background: #fafbfd;
+      border-right: 1px solid #eef2f6;
+    }
+
+    .status-value {
+      padding: 11px 14px;
+      color: var(--text-main);
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .progress-track {
+      margin-top: 6px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 68%;
+      background: #0b2c59;
+    }
+
+    /* 右側リンク・ショートカットカード */
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .info-card-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--sidebar-top);
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e6ecf2;
+    }
+
+    .quick-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      border: 1px solid #dce4ec;
+      border-radius: 6px;
+      color: var(--accent-blue);
+      font-size: 13.5px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .quick-link:last-child {
+      margin-bottom: 0;
+    }
+
+    .quick-link:hover {
+      background: #eef5fc;
+      border-color: #93c5fd;
+    }
+
+    /* ツールパネル（ファイル共有・Todo・運営連絡・規約） */
+    .tool-panel {
+      display: none;
+      margin-top: 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .tool-panel.active {
+      display: block;
+    }
+
+    .tool-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e6ecf2;
+    }
+
+    .tool-header h4 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--sidebar-top);
+    }
+
+    .close-tool-btn {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .close-tool-btn:hover {
+      background: #cbd5e1;
+    }
+
+    .tool-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tool-form input {
+      flex: 1;
+      min-width: 150px;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 13.5px;
+    }
+
+    .add-btn {
+      background: var(--accent-blue);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: var(--sidebar-top);
+    }
+
+    .item-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+    }
+
+    .todo-done {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .del-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .del-btn:hover {
+      background: #b91c1c;
+    }
+
+    .item-link {
+      color: var(--accent-blue);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .item-link:hover {
+      text-decoration: underline;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .rules-content {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 16px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #1e293b;
+    }
+
+    .rules-content h1 {
+      font-size: 18px;
+      margin: 6px 0;
+      color: var(--sidebar-top);
+    }
+
+    .rules-content h2 {
+      font-size: 14px;
+      margin: 4px 0 12px;
+      color: #dc2626;
+    }
+
+    .rules-content h3 {
+      font-size: 15px;
+      margin: 14px 0 6px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      color: var(--accent-blue);
+    }
+
+    .rules-content p {
+      margin: 0 0 8px;
+    }
+
+    /* スマホ対応 */
+    @media (max-width: 860px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .status-row {
+        grid-template-columns: 145px 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .mobile-toggle {
+        display: inline-block;
+      }
+      .sidebar {
+        position: fixed;
+        left: -245px;
+        top: 0;
+        height: 100vh;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .content-container {
+        padding: 16px 14px 32px;
+      }
+      .top-right span.email-text {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div id="login-box" class="box">
-    <h2>だいこんサーバー 運営ログイン</h2>
-    <p style="color: #666; font-size: 14px;">許可された Google アカウントでログインしてください</p>
-    <button id="login-btn" type="button">Google でログイン</button>
-    <p id="status-msg" style="color: #e53e3e; font-size: 14px; margin-top: 15px; word-break: break-all;"></p>
+  <!-- ログイン画面 -->
+  <div id="login-wrapper">
+    <div class="login-box">
+      <h2>だいこんサーバー 運営ログイン</h2>
+      <p style="color: #64748b; font-size: 13.5px;">許可された Google アカウントでログインしてください</p>
+      <button id="login-btn" class="login-btn" type="button">Google でログイン</button>
+      <p id="status-msg" style="color: #dc2626; font-size: 13.5px; margin-top: 14px; word-break: break-all;"></p>
+    </div>
   </div>
 
-  <div id="portal" class="box">
-    <div class="portal-header">
-      <div>
-        <h3 style="margin: 0;">だいこんサーバー 運営ポータル</h3>
-        <span style="font-size: 13px; color: #666;">ログイン中: <strong id="user-name"></strong></span>
-      </div>
-      <div class="header-actions">
-        <button id="logout-btn" class="logout-btn" type="button">ログアウト</button>
-        <button id="hamburger-btn" class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false">☰</button>
-        <div id="hamburger-menu" class="dropdown-menu" role="menu">
-          <a href="https://panel.mczero.net/" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">🖥️ Minecraftサーバー管理パネル</a>
-          <button type="button" class="menu-item" data-tool="files" role="menuitem">📁 ファイル共有</button>
-          <button type="button" class="menu-item" data-tool="todos" role="menuitem">✅ タスク管理（todoリスト）</button>
-          <button type="button" class="menu-item" data-tool="notices" role="menuitem">📢 運営連絡</button>
-          <button type="button" class="menu-item" data-tool="rules" role="menuitem">📋 運営ルール（規約）</button>
+  <!-- 運営ポータル本体 -->
+  <div id="portal">
+    <div class="app-shell">
+      <!-- 左サイドバー -->
+      <aside id="sidebar" class="sidebar">
+        <div>
+          <div class="sidebar-brand">
+            DAIKON PORTAL <small>だいこんサーバー 運営管理</small>
+          </div>
+          <ul class="nav-list">
+            <li>
+              <button type="button" class="nav-item-btn active" id="nav-home-btn">
+                <span>ホーム</span>
+                <span>⌄</span>
+              </button>
+              <ul class="sub-nav">
+                <li><button type="button" class="active" data-section="overview">ステータス</button></li>
+                <li><button type="button" data-tool="rules">運営ルール（規約）</button></li>
+              </ul>
+            </li>
+            <li>
+              <a href="https://panel.mczero.net/" target="_blank" rel="noopener noreferrer" class="nav-item-link">
+                <span>Minecraftサーバー管理パネル</span>
+                <span>›</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="nav-item-btn" data-tool="files">
+                <span>ファイル共有</span>
+                <span>›</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item-btn" data-tool="todos">
+                <span>タスク管理（todoリスト）</span>
+                <span>›</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item-btn" data-tool="notices">
+                <span>運営連絡</span>
+                <span>›</span>
+              </button>
+            </li>
+          </ul>
         </div>
-      </div>
-    </div>
 
-    <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="card">📁 共有ドライブ（マニュアル・企画書）</a>
-    <a href="https://panel.mczero.net/" target="_blank" rel="noopener noreferrer" class="card">🖥️ マイクラサーバー管理パネル</a>
-    <a href="#tool-rules" class="card" id="open-rules-card">📋 運営ルール・連絡事項</a>
+        <div class="sidebar-footer">
+          <button id="logout-btn" class="sidebar-btn sidebar-logout" type="button">ログアウト</button>
+          <button id="quick-menu-btn" class="sidebar-btn sidebar-menu-btn" type="button">メニュー</button>
+        </div>
+      </aside>
 
-    <!-- 運営ルール（規約）パネル -->
-    <div id="tool-rules" class="tool-panel">
-      <div class="tool-header">
-        <h4>📋 運営ルール・連絡事項（サーバー規約）</h4>
-        <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
-      </div>
-      <div class="rules-content">
-        <p>@everyone</p>
-        <h1>だいこんサーバー規約</h1>
-        <h2>下記のサーバー規約にご同意いただけない場合は、参加せずに、速やかに退出してください。</h2>
+      <!-- 右側メインエリア -->
+      <div class="main-area">
+        <header class="top-bar">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button id="mobile-menu-toggle" class="mobile-toggle" type="button" aria-label="サイドバーを開閉">☰</button>
+            <div class="breadcrumb">
+              <strong id="current-page-title">ホーム</strong>
+              <span id="current-sub-title">ステータス</span>
+            </div>
+          </div>
+          <div class="top-right">
+            <span class="email-text" id="user-name"></span>
+          </div>
+        </header>
 
-        <h3>Discordサーバー規約</h3>
-        <p>１・ルール違反行為や、安全を脅かされるように感じる場面を見かけたら、モデレーターまたは管理者にご報告ください。<br>
+        <main class="content-container">
+          <div class="dashboard-grid">
+            <!-- 左カラム：ポータル＆サーバー情報 -->
+            <div>
+              <h2 class="section-heading">運営ポータル情報</h2>
+              <div class="status-card">
+                <div class="status-row">
+                  <div class="status-label">ポータル状態 ：</div>
+                  <div class="status-value">稼働中（HTTPS 認証有効）</div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">ドメイン ：</div>
+                  <div class="status-value">mc-daikonsv.f5.si</div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">認証基盤 ：</div>
+                  <div class="status-value">Firebase Auth (dksv-47636)</div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">管理パネル ：</div>
+                  <div class="status-value">https://panel.mczero.net/</div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">運営メンバー枠 ：</div>
+                  <div class="status-value">
+                    7 名登録済み
+                    <div class="progress-track"><div class="progress-fill"></div></div>
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">規約制定日 ：</div>
+                  <div class="status-value">2026/10/08 12:00</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右カラム：クイックメニュー＆運営ツール -->
+            <div>
+              <h2 class="section-heading">管理メニュー</h2>
+
+              <div class="info-card">
+                <div class="info-card-title">外部リンク・管理画面</div>
+                <a href="https://panel.mczero.net/" target="_blank" rel="noopener noreferrer" class="quick-link">
+                  <span>🖥️ Minecraftサーバー管理パネル</span>
+                  <span>↗</span>
+                </a>
+                <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="quick-link">
+                  <span>📁 共有ドライブ（マニュアル・企画書）</span>
+                  <span>↗</span>
+                </a>
+              </div>
+
+              <div class="info-card">
+                <div class="info-card-title">運営ツール・規約</div>
+                <button type="button" class="quick-link" data-tool="files">
+                  <span>📁 ファイル共有</span>
+                  <span>開く</span>
+                </button>
+                <button type="button" class="quick-link" data-tool="todos">
+                  <span>✅ タスク管理（todoリスト）</span>
+                  <span>開く</span>
+                </button>
+                <button type="button" class="quick-link" data-tool="notices">
+                  <span>📢 運営連絡</span>
+                  <span>開く</span>
+                </button>
+                <button type="button" class="quick-link" data-tool="rules">
+                  <span>📋 運営ルール（だいこんサーバー規約）</span>
+                  <span>表示</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 運営ルール（規約）パネル -->
+          <div id="tool-rules" class="tool-panel">
+            <div class="tool-header">
+              <h4>📋 運営ルール・連絡事項（だいこんサーバー規約）</h4>
+              <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
+            </div>
+            <div class="rules-content">
+              <p>@everyone</p>
+              <h1>だいこんサーバー規約</h1>
+              <h2>下記のサーバー規約にご同意いただけない場合は、参加せずに、速やかに退出してください。</h2>
+
+              <h3>Discordサーバー規約</h3>
+              <p>１・ルール違反行為や、安全を脅かされるように感じる場面を見かけたら、モデレーターまたは管理者にご報告ください。<br>
 ２・年齢制限のあるコンテンツやわいせつなコンテンツは禁止されています。これには裸体・性行為・ハードな暴力シーンなどを描いた文章・画像・リンク、そのほか見た人を不快にさせる露骨なコンテンツが含まれます。<br>
 ３・当サーバーではひなグローバルチャットを導入しています。このグローバルチャット内でのルール・規約にご同意いただいた上でご利用ください。<br>
 ４・当サーバーでは安全なサーバーにすることを心がけております。上記規約１・２にご同意いただけない場合はご参加をご遠慮ください。<br>
@@ -98,8 +760,8 @@
 ６・こちらのサーバーでは連携等を行っておりますが、もし、荒らしなどのサーバーでしたら連携は不可能です。<br>
 ７・もし、喧嘩などの行為が発覚した場合は、サーバー主または管理者・モデレーターの指示等に従っていただけますようお願い申し上げます。</p>
 
-        <h3>Minecraftサーバー規約</h3>
-        <p>１・当サーバーではJAVA・統合版クロス参加システムを導入しております。統合版は多少のラグがあります。ご了承ください。<br>
+              <h3>Minecraftサーバー規約</h3>
+              <p>１・当サーバーではJAVA・統合版クロス参加システムを導入しております。統合版は多少のラグがあります。ご了承ください。<br>
 ２・当サーバーの禁止行為<br>
   I X-Layなどのチート行為<br>
   II 他のプレイヤー等が不利になる行為<br>
@@ -112,56 +774,62 @@
 ６・このマインクラフトサーバーへ参加の際は、必ず公式のだいこんサーバーへ参加していることを条件としています。<br>
 上記のMinecraft、Discordサーバー規約にご同意いただける方は、他チャンネルでの認証をお願いしております。</p>
 
-        <p style="text-align: right; color: #718096; margin-top: 12px;">（制定 2026/10/08 12:00 付）</p>
-      </div>
-    </div>
+              <p style="text-align: right; color: #64748b; margin-top: 12px;">（制定 2026/10/08 12:00 付）</p>
+            </div>
+          </div>
 
-    <!-- ファイル共有パネル -->
-    <div id="tool-files" class="tool-panel">
-      <div class="tool-header">
-        <h4>📁 ファイル共有</h4>
-        <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
-      </div>
-      <form id="file-form" class="tool-form">
-        <input id="file-title" type="text" placeholder="ファイル名・資料名" required>
-        <input id="file-url" type="url" placeholder="https://...（共有URL）" required>
-        <button type="submit" class="add-btn">追加</button>
-      </form>
-      <ul id="file-list" class="item-list"></ul>
-    </div>
+          <!-- ファイル共有パネル -->
+          <div id="tool-files" class="tool-panel">
+            <div class="tool-header">
+              <h4>📁 ファイル共有</h4>
+              <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
+            </div>
+            <form id="file-form" class="tool-form">
+              <input id="file-title" type="text" placeholder="ファイル名・資料名" required>
+              <input id="file-url" type="url" placeholder="https://...（共有URL）" required>
+              <button type="submit" class="add-btn">追加</button>
+            </form>
+            <ul id="file-list" class="item-list"></ul>
+          </div>
 
-    <!-- タスク管理（todoリスト）パネル -->
-    <div id="tool-todos" class="tool-panel">
-      <div class="tool-header">
-        <h4>✅ タスク管理（todoリスト）</h4>
-        <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
-      </div>
-      <form id="todo-form" class="tool-form">
-        <input id="todo-input" type="text" placeholder="新しいタスクを入力..." required>
-        <button type="submit" class="add-btn">追加</button>
-      </form>
-      <ul id="todo-list" class="item-list"></ul>
-    </div>
+          <!-- タスク管理（todoリスト）パネル -->
+          <div id="tool-todos" class="tool-panel">
+            <div class="tool-header">
+              <h4>✅ タスク管理（todoリスト）</h4>
+              <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
+            </div>
+            <form id="todo-form" class="tool-form">
+              <input id="todo-input" type="text" placeholder="新しいタスクを入力..." required>
+              <button type="submit" class="add-btn">追加</button>
+            </form>
+            <ul id="todo-list" class="item-list"></ul>
+          </div>
 
-    <!-- 運営連絡パネル -->
-    <div id="tool-notices" class="tool-panel">
-      <div class="tool-header">
-        <h4>📢 運営連絡</h4>
-        <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
+          <!-- 運営連絡パネル -->
+          <div id="tool-notices" class="tool-panel">
+            <div class="tool-header">
+              <h4>📢 運営連絡</h4>
+              <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
+            </div>
+            <form id="notice-form" class="tool-form">
+              <input id="notice-input" type="text" placeholder="運営メンバーへの連絡事項を入力..." required>
+              <button type="submit" class="add-btn">投稿</button>
+            </form>
+            <ul id="notice-list" class="item-list"></ul>
+          </div>
+        </main>
       </div>
-      <form id="notice-form" class="tool-form">
-        <input id="notice-input" type="text" placeholder="運営メンバーへの連絡事項を入力..." required>
-        <button type="submit" class="add-btn">投稿</button>
-      </form>
-      <ul id="notice-list" class="item-list"></ul>
     </div>
   </div>
 
   <script>
     const statusMsg = document.getElementById("status-msg");
     const loginBtn = document.getElementById("login-btn");
-    const hamburgerBtn = document.getElementById("hamburger-btn");
-    const hamburgerMenu = document.getElementById("hamburger-menu");
+    const sidebar = document.getElementById("sidebar");
+    const mobileToggle = document.getElementById("mobile-menu-toggle");
+    const quickMenuBtn = document.getElementById("quick-menu-btn");
+    const currentPageTitle = document.getElementById("current-page-title");
+    const currentSubTitle = document.getElementById("current-sub-title");
 
     loginBtn.addEventListener("click", () => {
       if (window.startGoogleLogin) {
@@ -171,279 +839,49 @@
       }
     });
 
-    hamburgerBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = hamburgerMenu.classList.toggle("open");
-      hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
-    });
+    function toggleSidebar() {
+      sidebar.classList.toggle("open");
+    }
 
-    document.addEventListener("click", (e) => {
-      if (!hamburgerMenu.contains(e.target) && e.target !== hamburgerBtn) {
-        hamburgerMenu.classList.remove("open");
-        hamburgerBtn.setAttribute("aria-expanded", "false");
-      }
-    });
+    mobileToggle.addEventListener("click", toggleSidebar);
+    quickMenuBtn.addEventListener("click", toggleSidebar);
+
+    const toolLabels = {
+      files: "ファイル共有",
+      todos: "タスク管理（todoリスト）",
+      notices: "運営連絡",
+      rules: "運営ルール（規約）"
+    };
 
     const toolPanels = {
-      rules: document.getElementById("tool-rules"),
       files: document.getElementById("tool-files"),
       todos: document.getElementById("tool-todos"),
-      notices: document.getElementById("tool-notices")
+      notices: document.getElementById("tool-notices"),
+      rules: document.getElementById("tool-rules")
     };
 
     function openTool(toolName) {
       Object.entries(toolPanels).forEach(([key, el]) => {
         el.classList.toggle("active", key === toolName);
       });
-      hamburgerMenu.classList.remove("open");
-      hamburgerBtn.setAttribute("aria-expanded", "false");
+      if (toolLabels[toolName]) {
+        currentPageTitle.textContent = "ホーム";
+        currentSubTitle.textContent = toolLabels[toolName];
+      }
+      sidebar.classList.remove("open");
       if (toolPanels[toolName]) {
-        toolPanels[toolName].scrollIntoView({ behavior: "smooth", block: "nearest" });
+        toolPanels[toolName].scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
-    document.querySelectorAll("[data-tool]").forEach((btn) => {
-      btn.addEventListener("click", () => openTool(btn.dataset.tool));
-    });
-
-    document.getElementById("open-rules-card").addEventListener("click", (e) => {
-      e.preventDefault();
-      openTool("rules");
-    });
-
-    document.querySelectorAll("[data-close-tool]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        Object.values(toolPanels).forEach((el) => el.classList.remove("active"));
+    document.querySelectorAll('[data-section="overview"], #nav-home-btn').forEach((el) => {
+      el.addEventListener("click", () => {
+        Object.values(toolPanels).forEach((panel) => panel.classList.remove("active"));
+        currentPageTitle.textContent = "ホーム";
+        currentSubTitle.textContent = "ステータス";
+        sidebar.classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
-    // ファイル共有（localStorage管理）
-    const FILE_KEY = "dksv_portal_files_v1";
-    const fileForm = document.getElementById("file-form");
-    const fileList = document.getElementById("file-list");
-    let filesData = JSON.parse(localStorage.getItem(FILE_KEY) || "[]");
-
-    function renderFiles() {
-      fileList.innerHTML = "";
-      if (!filesData.length) {
-        fileList.innerHTML = '<li class="item-meta">登録された共有ファイルはありません。</li>';
-        return;
-      }
-      filesData.forEach((item, idx) => {
-        const li = document.createElement("li");
-        li.className = "item-row";
-        const a = document.createElement("a");
-        a.href = item.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.className = "item-link";
-        a.textContent = item.title;
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "del-btn";
-        del.textContent = "削除";
-        del.addEventListener("click", () => {
-          filesData.splice(idx, 1);
-          localStorage.setItem(FILE_KEY, JSON.stringify(filesData));
-          renderFiles();
-        });
-        li.append(a, del);
-        fileList.appendChild(li);
-      });
-    }
-
-    fileForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("file-title").value.trim();
-      const url = document.getElementById("file-url").value.trim();
-      if (!title || !url) return;
-      filesData.unshift({ title, url });
-      localStorage.setItem(FILE_KEY, JSON.stringify(filesData));
-      fileForm.reset();
-      renderFiles();
-    });
-
-    // タスク管理 Todo（localStorage管理）
-    const TODO_KEY = "dksv_portal_todos_v1";
-    const todoForm = document.getElementById("todo-form");
-    const todoList = document.getElementById("todo-list");
-    let todosData = JSON.parse(localStorage.getItem(TODO_KEY) || "[]");
-
-    function renderTodos() {
-      todoList.innerHTML = "";
-      if (!todosData.length) {
-        todoList.innerHTML = '<li class="item-meta">現在のタスクはありません。</li>';
-        return;
-      }
-      todosData.forEach((todo, idx) => {
-        const li = document.createElement("li");
-        li.className = "item-row";
-        const label = document.createElement("label");
-        label.style.display = "flex";
-        label.style.alignItems = "center";
-        label.style.gap = "8px";
-        label.style.cursor = "pointer";
-        label.style.flex = "1";
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = Boolean(todo.done);
-        cb.addEventListener("change", () => {
-          todosData[idx].done = cb.checked;
-          localStorage.setItem(TODO_KEY, JSON.stringify(todosData));
-          renderTodos();
-        });
-        const span = document.createElement("span");
-        span.textContent = todo.text;
-        if (todo.done) span.className = "todo-done";
-        label.append(cb, span);
-
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "del-btn";
-        del.textContent = "削除";
-        del.addEventListener("click", () => {
-          todosData.splice(idx, 1);
-          localStorage.setItem(TODO_KEY, JSON.stringify(todosData));
-          renderTodos();
-        });
-        li.append(label, del);
-        todoList.appendChild(li);
-      });
-    }
-
-    todoForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("todo-input");
-      const text = input.value.trim();
-      if (!text) return;
-      todosData.unshift({ text, done: false });
-      localStorage.setItem(TODO_KEY, JSON.stringify(todosData));
-      input.value = "";
-      renderTodos();
-    });
-
-    // 運営連絡（localStorage管理）
-    const NOTICE_KEY = "dksv_portal_notices_v1";
-    const noticeForm = document.getElementById("notice-form");
-    const noticeList = document.getElementById("notice-list");
-    let noticesData = JSON.parse(localStorage.getItem(NOTICE_KEY) || "[]");
-
-    function renderNotices() {
-      noticeList.innerHTML = "";
-      if (!noticesData.length) {
-        noticeList.innerHTML = '<li class="item-meta">運営連絡はまだありません。</li>';
-        return;
-      }
-      noticesData.forEach((notice, idx) => {
-        const li = document.createElement("li");
-        li.className = "item-row";
-        const wrap = document.createElement("div");
-        const p = document.createElement("div");
-        p.textContent = notice.text;
-        const meta = document.createElement("div");
-        meta.className = "item-meta";
-        meta.textContent = notice.date;
-        wrap.append(p, meta);
-
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "del-btn";
-        del.textContent = "削除";
-        del.addEventListener("click", () => {
-          noticesData.splice(idx, 1);
-          localStorage.setItem(NOTICE_KEY, JSON.stringify(noticesData));
-          renderNotices();
-        });
-        li.append(wrap, del);
-        noticeList.appendChild(li);
-      });
-    }
-
-    noticeForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("notice-input");
-      const text = input.value.trim();
-      if (!text) return;
-      const now = new Date().toLocaleString("ja-JP", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
-      noticesData.unshift({ text, date: now });
-      localStorage.setItem(NOTICE_KEY, JSON.stringify(noticesData));
-      input.value = "";
-      renderNotices();
-    });
-
-    renderFiles();
-    renderTodos();
-    renderNotices();
-  </script>
-
-  <script type="module">
-    const host = "www.gstatic." + "com";
-    const path = "/firebasejs/11.0.2/";
-    const base = "https://" + host + path;
-    const statusMsg = document.getElementById("status-msg");
-
-    Promise.all([
-      import(base + "firebase-app.js"),
-      import(base + "firebase-auth.js")
-    ]).then(([appMod, authMod]) => {
-      const firebaseConfig = {
-        apiKey: "AIzaSyAePa8Mjvp4TstGl5LSj3nnug8uveWjzMo",
-        authDomain: "dksv-47636." + "firebaseapp." + "com",
-        projectId: "dksv-47636",
-        storageBucket: "dksv-47636." + "firebasestorage." + "app",
-        messagingSenderId: "525900196089",
-        appId: "1:525900196089:web:817b4db68562864d661a28"
-      };
-
-      const app = appMod.initializeApp(firebaseConfig);
-      const auth = authMod.getAuth(app);
-      const provider = new authMod.GoogleAuthProvider();
-
-      // ★ログインを許可するメールアドレス一覧（ダブルクォーテーションとカンマに注意）
-      const allowedEmails = [
-        "daikonsv.mail@gmail.com",
-        "hiam@mc-daikonsv.f5.si",
-        "yuta@mc-daikonsv.f5.si",
-        "kiba@mc-daikonsv.f5.si",
-        "legge@mc-daikonsv.f5.si",
-        "shoshonkc@mc-daikonsv.f5.si",
-        "admin@mc-daikonsv.f5.si"
-      ];
-
-      window.startGoogleLogin = async () => {
-        statusMsg.style.color = "#2b6cb0";
-        statusMsg.textContent = "Googleログイン画面を開いています...";
-        try {
-          await authMod.signInWithPopup(auth, provider);
-        } catch (err) {
-          statusMsg.style.color = "#e53e3e";
-          statusMsg.textContent = "ログイン失敗 (" + err.code + "): " + err.message;
-        }
-      };
-
-      document.getElementById("logout-btn").addEventListener("click", () => {
-        authMod.signOut(auth);
-      });
-
-      authMod.onAuthStateChanged(auth, (user) => {
-        if (user) {
-          if (allowedEmails.includes(user.email)) {
-            document.getElementById("login-box").style.display = "none";
-            document.getElementById("portal").style.display = "block";
-            document.getElementById("user-name").textContent = user.displayName + " (" + user.email + ")";
-          } else {
-            authMod.signOut(auth);
-            statusMsg.style.color = "#e53e3e";
-            statusMsg.textContent = "権限なし: " + user.email + " は許可リストに登録されていません。";
-          }
-        } else {
-          document.getElementById("login-box").style.display = "block";
-          document.getElementById("portal").style.display = "none";
-        }
-      });
-    }).catch((err) => {
-      statusMsg.textContent = "SDK読み込みエラー: " + err.message;
-    });
-  </script>
-</body>
-</html>
+    document.querySelectorAll("[data
