@@ -21,7 +21,7 @@
     <h2>だいこんサーバー 運営ログイン</h2>
     <p style="color: #666; font-size: 14px;">許可された Google アカウントでログインしてください</p>
     <button id="login-btn" type="button">Google でログイン</button>
-    <p id="error-msg" style="color: #e53e3e; font-size: 14px; margin-top: 15px; word-break: break-all;"></p>
+    <p id="status-msg" style="color: #e53e3e; font-size: 14px; margin-top: 15px; word-break: break-all;"></p>
   </div>
 
   <div id="portal" class="box">
@@ -37,63 +37,81 @@
     <a href="#" class="card">📋 運営ルール・連絡事項</a>
   </div>
 
+  <script>
+    const statusMsg = document.getElementById("status-msg");
+    const loginBtn = document.getElementById("login-btn");
+
+    // ボタンを押した瞬間に反応するように先にイベントを登録
+    loginBtn.addEventListener("click", () => {
+      if (window.startGoogleLogin) {
+        window.startGoogleLogin();
+      } else {
+        statusMsg.textContent = "エラー: Firebaseプログラムの読み込みに失敗しています。ネットワーク環境やブラウザの拡張機能（広告ブロック等）を確認してください。";
+      }
+    });
+  </script>
+
   <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://gstatic.com";
+    const base = "https://gstatic.com";
+    const statusMsg = document.getElementById("status-msg");
 
-    const errorMsg = document.getElementById("error-msg");
-
-    try {
+    Promise.all([
+      import(base + "firebase-app.js"),
+      import(base + "firebase-auth.js")
+    ]).then(([appMod, authMod]) => {
       const firebaseConfig = {
         apiKey: "AIzaSyAePa8Mjvp4TstGl5LSj3nnug8uveWjzMo",
-        authDomain: "https://firebaseapp.com",
+        authDomain: "dksv-47636" + ".firebaseapp.com",
         projectId: "dksv-47636",
-        storageBucket: "dksv-47636.firebasestorage.app",
+        storageBucket: "dksv-47636" + ".firebasestorage.app",
         messagingSenderId: "525900196089",
         appId: "1:525900196089:web:817b4db68562864d661a28"
       };
 
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      const provider = new GoogleAuthProvider();
+      const app = appMod.initializeApp(firebaseConfig);
+      const auth = authMod.getAuth(app);
+      const provider = new authMod.GoogleAuthProvider();
 
-      // ★ログインを許可するメールアドレス（必要に応じて追加・変更してください）
+      // ★ログインを許可するメールアドレス一覧（必要に応じて書き換えてください）
       const allowedEmails = [
         "daikonsv@gmail.com",
         "staff1@mc-daikonsv.f5.si"
       ];
 
-      document.getElementById("login-btn").addEventListener("click", async () => {
-        errorMsg.textContent = "ログイン画面を開いています...";
+      window.startGoogleLogin = async () => {
+        statusMsg.style.color = "#2b6cb0";
+        statusMsg.textContent = "Googleログイン画面を開いています...";
         try {
-          await signInWithPopup(auth, provider);
+          await authMod.signInWithPopup(auth, provider);
         } catch (err) {
-          errorMsg.textContent = "ログイン失敗: " + err.code + " / " + err.message;
+          statusMsg.style.color = "#e53e3e";
+          statusMsg.textContent = "ログイン失敗 (" + err.code + "): " + err.message;
         }
-      });
+      };
 
       document.getElementById("logout-btn").addEventListener("click", () => {
-        signOut(auth);
+        authMod.signOut(auth);
       });
 
-      onAuthStateChanged(auth, (user) => {
+      authMod.onAuthStateChanged(auth, (user) => {
         if (user) {
           if (allowedEmails.includes(user.email)) {
             document.getElementById("login-box").style.display = "none";
             document.getElementById("portal").style.display = "block";
             document.getElementById("user-name").textContent = user.displayName + " (" + user.email + ")";
           } else {
-            signOut(auth);
-            errorMsg.textContent = "権限なし: " + user.email + " は許可リストにありません。";
+            authMod.signOut(auth);
+            statusMsg.style.color = "#e53e3e";
+            statusMsg.textContent = "権限なし: " + user.email + " は許可リストに登録されていません。";
           }
         } else {
           document.getElementById("login-box").style.display = "block";
           document.getElementById("portal").style.display = "none";
         }
       });
-    } catch (e) {
-      errorMsg.textContent = "初期化エラー: " + e.message;
-    }
+    }).catch((err) => {
+      statusMsg.textContent = "SDK読み込みエラー: " + err.message;
+    });
   </script>
 </body>
 </html>
