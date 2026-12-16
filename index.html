@@ -884,4 +884,243 @@
       });
     });
 
-    document.querySelectorAll("[data
+    document.querySelectorAll("[data-tool]").forEach((btn) => {
+      btn.addEventListener("click", () => openTool(btn.dataset.tool));
+    });
+
+    document.querySelectorAll("[data-close-tool]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        Object.values(toolPanels).forEach((el) => el.classList.remove("active"));
+        currentSubTitle.textContent = "ステータス";
+      });
+    });
+
+    // ファイル共有（localStorage管理）
+    const FILE_KEY = "dksv_portal_files_v1";
+    const fileForm = document.getElementById("file-form");
+    const fileList = document.getElementById("file-list");
+    let filesData = JSON.parse(localStorage.getItem(FILE_KEY) || "[]");
+
+    function renderFiles() {
+      fileList.innerHTML = "";
+      if (!filesData.length) {
+        fileList.innerHTML = '<li class="item-meta">登録された共有ファイルはありません。</li>';
+        return;
+      }
+      filesData.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.className = "item-row";
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "item-link";
+        a.textContent = item.title;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "del-btn";
+        del.textContent = "削除";
+        del.addEventListener("click", () => {
+          filesData.splice(idx, 1);
+          localStorage.setItem(FILE_KEY, JSON.stringify(filesData));
+          renderFiles();
+        });
+        li.append(a, del);
+        fileList.appendChild(li);
+      });
+    }
+
+    fileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("file-title").value.trim();
+      const url = document.getElementById("file-url").value.trim();
+      if (!title || !url) return;
+      filesData.unshift({ title, url });
+      localStorage.setItem(FILE_KEY, JSON.stringify(filesData));
+      fileForm.reset();
+      renderFiles();
+    });
+
+    // タスク管理 Todo（localStorage管理）
+    const TODO_KEY = "dksv_portal_todos_v1";
+    const todoForm = document.getElementById("todo-form");
+    const todoList = document.getElementById("todo-list");
+    let todosData = JSON.parse(localStorage.getItem(TODO_KEY) || "[]");
+
+    function renderTodos() {
+      todoList.innerHTML = "";
+      if (!todosData.length) {
+        todoList.innerHTML = '<li class="item-meta">現在のタスクはありません。</li>';
+        return;
+      }
+      todosData.forEach((todo, idx) => {
+        const li = document.createElement("li");
+        li.className = "item-row";
+        const label = document.createElement("label");
+        label.style.display = "flex";
+        label.style.alignItems = "center";
+        label.style.gap = "8px";
+        label.style.cursor = "pointer";
+        label.style.flex = "1";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = Boolean(todo.done);
+        cb.addEventListener("change", () => {
+          todosData[idx].done = cb.checked;
+          localStorage.setItem(TODO_KEY, JSON.stringify(todosData));
+          renderTodos();
+        });
+        const span = document.createElement("span");
+        span.textContent = todo.text;
+        if (todo.done) span.className = "todo-done";
+        label.append(cb, span);
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "del-btn";
+        del.textContent = "削除";
+        del.addEventListener("click", () => {
+          todosData.splice(idx, 1);
+          localStorage.setItem(TODO_KEY, JSON.stringify(todosData));
+          renderTodos();
+        });
+        li.append(label, del);
+        todoList.appendChild(li);
+      });
+    }
+
+    todoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("todo-input");
+      const text = input.value.trim();
+      if (!text) return;
+      todosData.unshift({ text, done: false });
+      localStorage.setItem(TODO_KEY, JSON.stringify(todosData));
+      input.value = "";
+      renderTodos();
+    });
+
+    // 運営連絡（localStorage管理）
+    const NOTICE_KEY = "dksv_portal_notices_v1";
+    const noticeForm = document.getElementById("notice-form");
+    const noticeList = document.getElementById("notice-list");
+    let noticesData = JSON.parse(localStorage.getItem(NOTICE_KEY) || "[]");
+
+    function renderNotices() {
+      noticeList.innerHTML = "";
+      if (!noticesData.length) {
+        noticeList.innerHTML = '<li class="item-meta">運営連絡はまだありません。</li>';
+        return;
+      }
+      noticesData.forEach((notice, idx) => {
+        const li = document.createElement("li");
+        li.className = "item-row";
+        const wrap = document.createElement("div");
+        const p = document.createElement("div");
+        p.textContent = notice.text;
+        const meta = document.createElement("div");
+        meta.className = "item-meta";
+        meta.textContent = notice.date;
+        wrap.append(p, meta);
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "del-btn";
+        del.textContent = "削除";
+        del.addEventListener("click", () => {
+          noticesData.splice(idx, 1);
+          localStorage.setItem(NOTICE_KEY, JSON.stringify(noticesData));
+          renderNotices();
+        });
+        li.append(wrap, del);
+        noticeList.appendChild(li);
+      });
+    }
+
+    noticeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("notice-input");
+      const text = input.value.trim();
+      if (!text) return;
+      const now = new Date().toLocaleString("ja-JP", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+      noticesData.unshift({ text, date: now });
+      localStorage.setItem(NOTICE_KEY, JSON.stringify(noticesData));
+      input.value = "";
+      renderNotices();
+    });
+
+    renderFiles();
+    renderTodos();
+    renderNotices();
+  </script>
+
+  <script type="module">
+    const host = "www.gstatic." + "com";
+    const path = "/firebasejs/11.0.2/";
+    const base = "https://" + host + path;
+    const statusMsg = document.getElementById("status-msg");
+
+    Promise.all([
+      import(base + "firebase-app.js"),
+      import(base + "firebase-auth.js")
+    ]).then(([appMod, authMod]) => {
+      const firebaseConfig = {
+        apiKey: "AIzaSyAePa8Mjvp4TstGl5LSj3nnug8uveWjzMo",
+        authDomain: "dksv-47636." + "firebaseapp." + "com",
+        projectId: "dksv-47636",
+        storageBucket: "dksv-47636." + "firebasestorage." + "app",
+        messagingSenderId: "525900196089",
+        appId: "1:525900196089:web:817b4db68562864d661a28"
+      };
+
+      const app = appMod.initializeApp(firebaseConfig);
+      const auth = authMod.getAuth(app);
+      const provider = new authMod.GoogleAuthProvider();
+
+      const allowedEmails = [
+        "daikonsv.mail@gmail.com",
+        "hiam@mc-daikonsv.f5.si",
+        "yuta@mc-daikonsv.f5.si",
+        "kiba@mc-daikonsv.f5.si",
+        "legge@mc-daikonsv.f5.si",
+        "shoshonkc@mc-daikonsv.f5.si",
+        "admin@mc-daikonsv.f5.si"
+      ];
+
+      window.startGoogleLogin = async () => {
+        statusMsg.style.color = "#2b6cb0";
+        statusMsg.textContent = "Googleログイン画面を開いています...";
+        try {
+          await authMod.signInWithPopup(auth, provider);
+        } catch (err) {
+          statusMsg.style.color = "#e53e3e";
+          statusMsg.textContent = "ログイン失敗 (" + err.code + "): " + err.message;
+        }
+      };
+
+      document.getElementById("logout-btn").addEventListener("click", () => {
+        authMod.signOut(auth);
+      });
+
+      authMod.onAuthStateChanged(auth, (user) => {
+        if (user) {
+          if (allowedEmails.includes(user.email)) {
+            document.getElementById("login-wrapper").style.display = "none";
+            document.getElementById("portal").style.display = "block";
+            document.getElementById("user-name").textContent = user.displayName + " (" + user.email + ")";
+          } else {
+            authMod.signOut(auth);
+            statusMsg.style.color = "#e53e3e";
+            statusMsg.textContent = "権限なし: " + user.email + " は許可リストに登録されていません。";
+          }
+        } else {
+          document.getElementById("login-wrapper").style.display = "flex";
+          document.getElementById("portal").style.display = "none";
+        }
+      });
+    }).catch((err) => {
+      statusMsg.textContent = "SDK読み込みエラー: " + err.message;
+    });
+  </script>
+</body>
+</html>
