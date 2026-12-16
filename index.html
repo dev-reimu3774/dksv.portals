@@ -73,8 +73,8 @@
       const auth = authMod.getAuth(app);
       const provider = new authMod.GoogleAuthProvider();
 
-      // ★ログインを許可するメールアドレス一覧（必要に応じて書き換えてください）
-      const allowedEmails = [
+      // ★ログインを許可するメールアドレス一覧（ダブルクォーテーションとカンマに注意）
+      const allowedEmails = [       
         "daikonsv@gmail.com",
         "hiam@mc-daikonsv.f5.si"
         "yuta@mc-daikonsv.f5.si"
