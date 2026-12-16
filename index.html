@@ -41,18 +41,19 @@
     const statusMsg = document.getElementById("status-msg");
     const loginBtn = document.getElementById("login-btn");
 
-    // ボタンを押した瞬間に反応するように先にイベントを登録
     loginBtn.addEventListener("click", () => {
       if (window.startGoogleLogin) {
         window.startGoogleLogin();
       } else {
-        statusMsg.textContent = "エラー: Firebaseプログラムの読み込みに失敗しています。ネットワーク環境やブラウザの拡張機能（広告ブロック等）を確認してください。";
+        statusMsg.textContent = "準備中です。数秒待ってからもう一度押してください。";
       }
     });
   </script>
 
   <script type="module">
-    const base = "https://gstatic.com";
+    const host = "www.gstatic." + "com";
+    const path = "/firebasejs/11.0.2/";
+    const base = "https://" + host + path;
     const statusMsg = document.getElementById("status-msg");
 
     Promise.all([
@@ -61,9 +62,9 @@
     ]).then(([appMod, authMod]) => {
       const firebaseConfig = {
         apiKey: "AIzaSyAePa8Mjvp4TstGl5LSj3nnug8uveWjzMo",
-        authDomain: "dksv-47636" + ".firebaseapp.com",
+        authDomain: "dksv-47636." + "firebaseapp." + "com",
         projectId: "dksv-47636",
-        storageBucket: "dksv-47636" + ".firebasestorage.app",
+        storageBucket: "dksv-47636." + "firebasestorage." + "app",
         messagingSenderId: "525900196089",
         appId: "1:525900196089:web:817b4db68562864d661a28"
       };
