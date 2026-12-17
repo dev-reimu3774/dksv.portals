@@ -18,9 +18,7 @@
       --accent-blue: #164b8a;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -50,11 +48,7 @@
       border-top: 5px solid var(--accent-blue);
     }
 
-    .login-box h2 {
-      margin: 0 0 8px;
-      font-size: 20px;
-      color: var(--sidebar-top);
-    }
+    .login-box h2 { margin: 0 0 8px; font-size: 20px; color: var(--sidebar-top); }
 
     .login-btn {
       padding: 12px 24px;
@@ -67,21 +61,11 @@
       border-radius: 6px;
       margin-top: 8px;
     }
+    .login-btn:hover { background: #3367D6; }
 
-    .login-btn:hover {
-      background: #3367D6;
-    }
-
-    /* 管理画面レイアウト（WiMAX管理画面風） */
-    #portal {
-      display: none;
-      min-height: 100vh;
-    }
-
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
+    /* 管理画面レイアウト */
+    #portal { display: none; min-height: 100vh; }
+    .app-shell { display: flex; min-height: 100vh; }
 
     /* 左サイドバー */
     .sidebar {
@@ -102,29 +86,14 @@
       padding: 16px 18px;
       font-size: 15px;
       font-weight: bold;
-      letter-spacing: 0.02em;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(0, 0, 0, 0.14);
     }
+    .sidebar-brand small { display: block; font-size: 11px; font-weight: normal; opacity: 0.85; margin-top: 2px; }
 
-    .sidebar-brand small {
-      display: block;
-      font-size: 11px;
-      font-weight: normal;
-      opacity: 0.85;
-      margin-top: 2px;
-    }
+    .nav-list { list-style: none; margin: 0; padding: 8px 0; flex: 1; overflow-y: auto; }
 
-    .nav-list {
-      list-style: none;
-      margin: 0;
-      padding: 8px 0;
-      flex: 1;
-      overflow-y: auto;
-    }
-
-    .nav-item-btn,
-    .nav-item-link {
+    .nav-item-btn, .nav-item-link {
       width: 100%;
       display: flex;
       align-items: center;
@@ -140,27 +109,11 @@
       text-align: left;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.15s;
     }
+    .nav-item-btn:hover, .nav-item-link:hover { background: rgba(255, 255, 255, 0.1); }
+    .nav-item-btn.active { background: var(--sidebar-active); border-left: 4px solid #7dd3fc; padding-left: 14px; }
 
-    .nav-item-btn:hover,
-    .nav-item-link:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .nav-item-btn.active {
-      background: var(--sidebar-active);
-      border-left: 4px solid #7dd3fc;
-      padding-left: 14px;
-    }
-
-    .sub-nav {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      background: rgba(0, 0, 0, 0.18);
-    }
-
+    .sub-nav { list-style: none; margin: 0; padding: 0; background: rgba(0, 0, 0, 0.18); }
     .sub-nav button {
       width: 100%;
       padding: 9px 18px 9px 30px;
@@ -173,13 +126,7 @@
       text-align: left;
       cursor: pointer;
     }
-
-    .sub-nav button:hover,
-    .sub-nav button.active {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font-weight: bold;
-    }
+    .sub-nav button:hover, .sub-nav button.active { background: rgba(255, 255, 255, 0.14); color: #fff; font-weight: bold; }
 
     .sidebar-footer {
       padding: 12px;
@@ -200,33 +147,12 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .sidebar-logout {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-
-    .sidebar-logout:hover {
-      background: #cbd5e1;
-    }
-
-    .sidebar-menu-btn {
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .sidebar-menu-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
+    .sidebar-logout { background: #e2e8f0; color: #1e293b; }
+    .sidebar-logout:hover { background: #cbd5e1; }
+    .sidebar-menu-btn { background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 
     /* 右側メイン領域 */
-    .main-area {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
     .top-bar {
       background: var(--header-bg);
@@ -239,23 +165,9 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .breadcrumb {
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .breadcrumb strong {
-      font-size: 14px;
-      display: block;
-    }
-
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12.5px;
-      flex-shrink: 0;
-    }
+    .breadcrumb { font-size: 13px; line-height: 1.45; }
+    .breadcrumb strong { font-size: 14px; display: block; }
+    .top-right { display: flex; align-items: center; gap: 10px; font-size: 12.5px; flex-shrink: 0; }
 
     .mobile-toggle {
       display: none;
@@ -268,27 +180,33 @@
       cursor: pointer;
     }
 
-    .content-container {
-      padding: 22px 26px 40px;
-      max-width: 1220px;
-      width: 100%;
-      margin: 0 auto;
-    }
+    .content-container { padding: 22px 26px 40px; max-width: 1220px; width: 100%; margin: 0 auto; }
 
-    /* 2カラムグリッド（WiMAXステータス画面風） */
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
+    .dashboard-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: start; }
 
     .section-heading {
       font-size: 19px;
       font-weight: normal;
       color: #1f2937;
       margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
+
+    .mini-action-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--accent-blue);
+      cursor: pointer;
+    }
+    .mini-action-btn:hover { background: #eef5fc; }
 
     /* テーブル風ステータスカード */
     .status-card {
@@ -306,38 +224,13 @@
       border-bottom: 1px solid #e6ecf2;
       font-size: 13.5px;
     }
+    .status-row:last-child { border-bottom: none; }
 
-    .status-row:last-child {
-      border-bottom: none;
-    }
+    .status-label { padding: 11px 14px; color: var(--text-sub); background: #fafbfd; border-right: 1px solid #eef2f6; }
+    .status-value { padding: 11px 14px; color: var(--text-main); font-weight: 500; word-break: break-all; }
 
-    .status-label {
-      padding: 11px 14px;
-      color: var(--text-sub);
-      background: #fafbfd;
-      border-right: 1px solid #eef2f6;
-    }
-
-    .status-value {
-      padding: 11px 14px;
-      color: var(--text-main);
-      font-weight: 500;
-      word-break: break-all;
-    }
-
-    .progress-track {
-      margin-top: 6px;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 68%;
-      background: #0b2c59;
-    }
+    .progress-track { margin-top: 6px; height: 8px; background: #e2e8f0; border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: #0b2c59; transition: width 0.25s ease; }
 
     /* 右側リンク・ショートカットカード */
     .info-card {
@@ -376,17 +269,10 @@
       text-align: left;
       font-family: inherit;
     }
+    .quick-link:last-child { margin-bottom: 0; }
+    .quick-link:hover { background: #eef5fc; border-color: #93c5fd; }
 
-    .quick-link:last-child {
-      margin-bottom: 0;
-    }
-
-    .quick-link:hover {
-      background: #eef5fc;
-      border-color: #93c5fd;
-    }
-
-    /* ツールパネル（ファイル共有・Todo・運営連絡・規約） */
+    /* ツールパネル */
     .tool-panel {
       display: none;
       margin-top: 22px;
@@ -396,10 +282,7 @@
       padding: 18px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
-
-    .tool-panel.active {
-      display: block;
-    }
+    .tool-panel.active { display: block; }
 
     .tool-header {
       display: flex;
@@ -410,12 +293,7 @@
       margin-bottom: 14px;
       border-bottom: 1px solid #e6ecf2;
     }
-
-    .tool-header h4 {
-      margin: 0;
-      font-size: 16px;
-      color: var(--sidebar-top);
-    }
+    .tool-header h4 { margin: 0; font-size: 16px; color: var(--sidebar-top); }
 
     .close-tool-btn {
       background: #e2e8f0;
@@ -426,28 +304,10 @@
       font-size: 12.5px;
       font-weight: bold;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .close-tool-btn:hover {
-      background: #cbd5e1;
-    }
-
-    .tool-form {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .tool-form input {
-      flex: 1;
-      min-width: 150px;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      font-size: 13.5px;
-    }
+    .tool-form { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tool-form input { flex: 1; min-width: 150px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 13.5px; }
 
     .add-btn {
       background: var(--accent-blue);
@@ -460,16 +320,7 @@
       cursor: pointer;
     }
 
-    .add-btn:hover {
-      background: var(--sidebar-top);
-    }
-
-    .item-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
+    .item-list { list-style: none; padding: 0; margin: 0; }
     .item-row {
       display: flex;
       justify-content: space-between;
@@ -482,107 +333,28 @@
       margin-bottom: 8px;
       font-size: 13.5px;
     }
+    .todo-done { text-decoration: line-through; color: #94a3b8; }
+    .del-btn { background: #dc2626; color: #fff; border: none; border-radius: 4px; padding: 4px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .item-link { color: var(--accent-blue); font-weight: bold; text-decoration: none; }
+    .item-meta { font-size: 12px; color: #64748b; }
 
-    .todo-done {
-      text-decoration: line-through;
-      color: #94a3b8;
-    }
+    .rules-content { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 16px; font-size: 13.5px; line-height: 1.75; color: #1e293b; }
+    .rules-content h1 { font-size: 18px; margin: 6px 0; color: var(--sidebar-top); }
+    .rules-content h2 { font-size: 14px; margin: 4px 0 12px; color: #dc2626; }
+    .rules-content h3 { font-size: 15px; margin: 14px 0 6px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; color: var(--accent-blue); }
+    .rules-content p { margin: 0 0 8px; }
 
-    .del-btn {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .del-btn:hover {
-      background: #b91c1c;
-    }
-
-    .item-link {
-      color: var(--accent-blue);
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .item-link:hover {
-      text-decoration: underline;
-    }
-
-    .item-meta {
-      font-size: 12px;
-      color: #64748b;
-    }
-
-    .rules-content {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 16px;
-      font-size: 13.5px;
-      line-height: 1.75;
-      color: #1e293b;
-    }
-
-    .rules-content h1 {
-      font-size: 18px;
-      margin: 6px 0;
-      color: var(--sidebar-top);
-    }
-
-    .rules-content h2 {
-      font-size: 14px;
-      margin: 4px 0 12px;
-      color: #dc2626;
-    }
-
-    .rules-content h3 {
-      font-size: 15px;
-      margin: 14px 0 6px;
-      border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 4px;
-      color: var(--accent-blue);
-    }
-
-    .rules-content p {
-      margin: 0 0 8px;
-    }
-
-    /* スマホ対応 */
     @media (max-width: 860px) {
-      .dashboard-grid {
-        grid-template-columns: 1fr;
-      }
-      .status-row {
-        grid-template-columns: 145px 1fr;
-      }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .status-row { grid-template-columns: 145px 1fr; }
     }
 
     @media (max-width: 720px) {
-      .mobile-toggle {
-        display: inline-block;
-      }
-      .sidebar {
-        position: fixed;
-        left: -245px;
-        top: 0;
-        height: 100vh;
-        transition: left 0.2s ease;
-      }
-      .sidebar.open {
-        left: 0;
-      }
-      .content-container {
-        padding: 16px 14px 32px;
-      }
-      .top-right span.email-text {
-        display: none;
-      }
+      .mobile-toggle { display: inline-block; }
+      .sidebar { position: fixed; left: -245px; top: 0; height: 100vh; transition: left 0.2s ease; }
+      .sidebar.open { left: 0; }
+      .content-container { padding: 16px 14px 32px; }
+      .top-right span.email-text { display: none; }
     }
   </style>
 </head>
@@ -601,7 +373,6 @@
   <!-- 運営ポータル本体 -->
   <div id="portal">
     <div class="app-shell">
-      <!-- 左サイドバー -->
       <aside id="sidebar" class="sidebar">
         <div>
           <div class="sidebar-brand">
@@ -610,8 +381,7 @@
           <ul class="nav-list">
             <li>
               <button type="button" class="nav-item-btn active" id="nav-home-btn">
-                <span>ホーム</span>
-                <span>⌄</span>
+                <span>ホーム</span><span>⌄</span>
               </button>
               <ul class="sub-nav">
                 <li><button type="button" class="active" data-section="overview">ステータス</button></li>
@@ -620,38 +390,20 @@
             </li>
             <li>
               <a href="https://panel.mczero.net/" target="_blank" rel="noopener noreferrer" class="nav-item-link">
-                <span>Minecraftサーバー管理パネル</span>
-                <span>›</span>
+                <span>Minecraftサーバー管理パネル</span><span>›</span>
               </a>
             </li>
-            <li>
-              <button type="button" class="nav-item-btn" data-tool="files">
-                <span>ファイル共有</span>
-                <span>›</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="nav-item-btn" data-tool="todos">
-                <span>タスク管理（todoリスト）</span>
-                <span>›</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="nav-item-btn" data-tool="notices">
-                <span>運営連絡</span>
-                <span>›</span>
-              </button>
-            </li>
+            <li><button type="button" class="nav-item-btn" data-tool="files"><span>ファイル共有</span><span>›</span></button></li>
+            <li><button type="button" class="nav-item-btn" data-tool="todos"><span>タスク管理（todoリスト）</span><span>›</span></button></li>
+            <li><button type="button" class="nav-item-btn" data-tool="notices"><span>運営連絡</span><span>›</span></button></li>
           </ul>
         </div>
-
         <div class="sidebar-footer">
           <button id="logout-btn" class="sidebar-btn sidebar-logout" type="button">ログアウト</button>
           <button id="quick-menu-btn" class="sidebar-btn sidebar-menu-btn" type="button">メニュー</button>
         </div>
       </aside>
 
-      <!-- 右側メインエリア -->
       <div class="main-area">
         <header class="top-bar">
           <div style="display: flex; align-items: center; gap: 10px;">
@@ -668,7 +420,7 @@
 
         <main class="content-container">
           <div class="dashboard-grid">
-            <!-- 左カラム：ポータル＆サーバー情報 -->
+            <!-- 左カラム：ポータル＆Discordサーバー情報 -->
             <div>
               <h2 class="section-heading">運営ポータル情報</h2>
               <div class="status-card">
@@ -692,7 +444,7 @@
                   <div class="status-label">運営メンバー枠 ：</div>
                   <div class="status-value">
                     7 名登録済み
-                    <div class="progress-track"><div class="progress-fill"></div></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
                   </div>
                 </div>
                 <div class="status-row">
@@ -700,47 +452,66 @@
                   <div class="status-value">2026/10/08 12:00</div>
                 </div>
               </div>
+
+              <!-- Discordサーバー情報（Cloudflare Workers 自動取得） -->
+              <h2 class="section-heading">
+                <span>Discordサーバー情報</span>
+                <button type="button" id="refresh-discord-btn" class="mini-action-btn">今すぐ更新</button>
+              </h2>
+              <div class="status-card">
+                <div class="status-row">
+                  <div class="status-label">サーバー名 ：</div>
+                  <div class="status-value">だいこんサーバー</div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">人数監視API ：</div>
+                  <div class="status-value" id="dc-bot-status">接続中（Cloudflare Workers）</div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">総メンバー数 ：</div>
+                  <div class="status-value">
+                    <span id="dc-total-text">読み込み中...</span>
+                    <div class="progress-track"><div class="progress-fill" id="dc-member-bar"></div></div>
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">人間のみ（Bot除外）：</div>
+                  <div class="status-value" id="dc-humans-only">読み込み中...</div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">内訳（人 / Bot） ：</div>
+                  <div class="status-value" id="dc-breakdown">ユーザー - 人 / Bot - 体</div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">最終監視・更新 ：</div>
+                  <div class="status-value" id="dc-updated">未更新</div>
+                </div>
+              </div>
             </div>
 
-            <!-- 右カラム：クイックメニュー＆運営ツール -->
+            <!-- 右カラム：管理メニュー -->
             <div>
               <h2 class="section-heading">管理メニュー</h2>
-
               <div class="info-card">
                 <div class="info-card-title">外部リンク・管理画面</div>
                 <a href="https://panel.mczero.net/" target="_blank" rel="noopener noreferrer" class="quick-link">
-                  <span>🖥️ Minecraftサーバー管理パネル</span>
-                  <span>↗</span>
+                  <span>🖥️ Minecraftサーバー管理パネル</span><span>↗</span>
                 </a>
                 <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="quick-link">
-                  <span>📁 共有ドライブ（マニュアル・企画書）</span>
-                  <span>↗</span>
+                  <span>📁 共有ドライブ（マニュアル・企画書）</span><span>↗</span>
                 </a>
               </div>
-
               <div class="info-card">
                 <div class="info-card-title">運営ツール・規約</div>
-                <button type="button" class="quick-link" data-tool="files">
-                  <span>📁 ファイル共有</span>
-                  <span>開く</span>
-                </button>
-                <button type="button" class="quick-link" data-tool="todos">
-                  <span>✅ タスク管理（todoリスト）</span>
-                  <span>開く</span>
-                </button>
-                <button type="button" class="quick-link" data-tool="notices">
-                  <span>📢 運営連絡</span>
-                  <span>開く</span>
-                </button>
-                <button type="button" class="quick-link" data-tool="rules">
-                  <span>📋 運営ルール（だいこんサーバー規約）</span>
-                  <span>表示</span>
-                </button>
+                <button type="button" class="quick-link" data-tool="files"><span>📁 ファイル共有</span><span>開く</span></button>
+                <button type="button" class="quick-link" data-tool="todos"><span>✅ タスク管理（todoリスト）</span><span>開く</span></button>
+                <button type="button" class="quick-link" data-tool="notices"><span>📢 運営連絡</span><span>開く</span></button>
+                <button type="button" class="quick-link" data-tool="rules"><span>📋 運営ルール（だいこんサーバー規約）</span><span>表示</span></button>
               </div>
             </div>
           </div>
 
-          <!-- 運営ルール（規約）パネル -->
+          <!-- 運営ルール（規約） -->
           <div id="tool-rules" class="tool-panel">
             <div class="tool-header">
               <h4>📋 運営ルール・連絡事項（だいこんサーバー規約）</h4>
@@ -750,7 +521,6 @@
               <p>@everyone</p>
               <h1>だいこんサーバー規約</h1>
               <h2>下記のサーバー規約にご同意いただけない場合は、参加せずに、速やかに退出してください。</h2>
-
               <h3>Discordサーバー規約</h3>
               <p>１・ルール違反行為や、安全を脅かされるように感じる場面を見かけたら、モデレーターまたは管理者にご報告ください。<br>
 ２・年齢制限のあるコンテンツやわいせつなコンテンツは禁止されています。これには裸体・性行為・ハードな暴力シーンなどを描いた文章・画像・リンク、そのほか見た人を不快にさせる露骨なコンテンツが含まれます。<br>
@@ -759,7 +529,6 @@
 ５・身分を当サーバーで紹介等を行った場合は、サーバー管理者・オーナーは一切責任を追うことは不可能です。ご了承ください。<br>
 ６・こちらのサーバーでは連携等を行っておりますが、もし、荒らしなどのサーバーでしたら連携は不可能です。<br>
 ７・もし、喧嘩などの行為が発覚した場合は、サーバー主または管理者・モデレーターの指示等に従っていただけますようお願い申し上げます。</p>
-
               <h3>Minecraftサーバー規約</h3>
               <p>１・当サーバーではJAVA・統合版クロス参加システムを導入しております。統合版は多少のラグがあります。ご了承ください。<br>
 ２・当サーバーの禁止行為<br>
@@ -773,17 +542,13 @@
 ５・ＩＰが漏洩した際、漏洩させた犯人・そこから参加した方には処罰を与える可能性があります<br>
 ６・このマインクラフトサーバーへ参加の際は、必ず公式のだいこんサーバーへ参加していることを条件としています。<br>
 上記のMinecraft、Discordサーバー規約にご同意いただける方は、他チャンネルでの認証をお願いしております。</p>
-
               <p style="text-align: right; color: #64748b; margin-top: 12px;">（制定 2026/10/08 12:00 付）</p>
             </div>
           </div>
 
-          <!-- ファイル共有パネル -->
+          <!-- ファイル共有 -->
           <div id="tool-files" class="tool-panel">
-            <div class="tool-header">
-              <h4>📁 ファイル共有</h4>
-              <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
-            </div>
+            <div class="tool-header"><h4>📁 ファイル共有</h4><button type="button" class="close-tool-btn" data-close-tool>閉じる</button></div>
             <form id="file-form" class="tool-form">
               <input id="file-title" type="text" placeholder="ファイル名・資料名" required>
               <input id="file-url" type="url" placeholder="https://...（共有URL）" required>
@@ -792,12 +557,9 @@
             <ul id="file-list" class="item-list"></ul>
           </div>
 
-          <!-- タスク管理（todoリスト）パネル -->
+          <!-- タスク管理 -->
           <div id="tool-todos" class="tool-panel">
-            <div class="tool-header">
-              <h4>✅ タスク管理（todoリスト）</h4>
-              <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
-            </div>
+            <div class="tool-header"><h4>✅ タスク管理（todoリスト）</h4><button type="button" class="close-tool-btn" data-close-tool>閉じる</button></div>
             <form id="todo-form" class="tool-form">
               <input id="todo-input" type="text" placeholder="新しいタスクを入力..." required>
               <button type="submit" class="add-btn">追加</button>
@@ -805,12 +567,9 @@
             <ul id="todo-list" class="item-list"></ul>
           </div>
 
-          <!-- 運営連絡パネル -->
+          <!-- 運営連絡 -->
           <div id="tool-notices" class="tool-panel">
-            <div class="tool-header">
-              <h4>📢 運営連絡</h4>
-              <button type="button" class="close-tool-btn" data-close-tool>閉じる</button>
-            </div>
+            <div class="tool-header"><h4>📢 運営連絡</h4><button type="button" class="close-tool-btn" data-close-tool>閉じる</button></div>
             <form id="notice-form" class="tool-form">
               <input id="notice-input" type="text" placeholder="運営メンバーへの連絡事項を入力..." required>
               <button type="submit" class="add-btn">投稿</button>
@@ -823,36 +582,48 @@
   </div>
 
   <script>
-    const statusMsg = document.getElementById("status-msg");
-    const loginBtn = document.getElementById("login-btn");
-    const sidebar = document.getElementById("sidebar");
-    const mobileToggle = document.getElementById("mobile-menu-toggle");
-    const quickMenuBtn = document.getElementById("quick-menu-btn");
-    const currentPageTitle = document.getElementById("current-page-title");
-    const currentSubTitle = document.getElementById("current-sub-title");
+    // ★ここをご自身の Cloudflare Workers のURLに書き換えてください
+    const DISCORD_WORKER_URL = "https://discord-menber-count.daikonsv-mail.workers.dev/";
+    const MEMBER_GOAL = 100;
 
-    loginBtn.addEventListener("click", () => {
-      if (window.startGoogleLogin) {
-        window.startGoogleLogin();
-      } else {
-        statusMsg.textContent = "準備中です。数秒待ってからもう一度押してください。";
+    async function fetchDiscordMemberCount() {
+      const statusEl = document.getElementById("dc-bot-status");
+      try {
+        statusEl.textContent = "取得中...";
+        const res = await fetch(DISCORD_WORKER_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const total = Number(data.total ?? 0);
+        const humans = Number(data.humans ?? 0);
+        const bots = Number(data.bots ?? 0);
+
+        statusEl.textContent = "稼働中（Worker自動取得）";
+        document.getElementById("dc-total-text").textContent = `${total} 人（目標 ${MEMBER_GOAL} 人）`;
+        document.getElementById("dc-humans-only").textContent = `${humans} 人（Bot除外）`;
+        document.getElementById("dc-breakdown").textContent = `ユーザー ${humans} 人 / Bot ${bots} 体`;
+        document.getElementById("dc-updated").textContent = new Date().toLocaleString("ja-JP");
+        document.getElementById("dc-member-bar").style.width = `${Math.min(100, Math.round((total / MEMBER_GOAL) * 100))}%`;
+      } catch (err) {
+        statusEl.textContent = `取得エラー（${err.message}）`;
       }
-    });
-
-    function toggleSidebar() {
-      sidebar.classList.toggle("open");
     }
 
-    mobileToggle.addEventListener("click", toggleSidebar);
-    quickMenuBtn.addEventListener("click", toggleSidebar);
+    document.getElementById("refresh-discord-btn").addEventListener("click", fetchDiscordMemberCount);
+    fetchDiscordMemberCount();
+    setInterval(fetchDiscordMemberCount, 5 * 60 * 1000);
 
-    const toolLabels = {
-      files: "ファイル共有",
-      todos: "タスク管理（todoリスト）",
-      notices: "運営連絡",
-      rules: "運営ルール（規約）"
-    };
+    // UI・メニュー制御
+    const statusMsg = document.getElementById("status-msg");
+    const sidebar = document.getElementById("sidebar");
+    const currentSubTitle = document.getElementById("current-sub-title");
+    document.getElementById("login-btn").addEventListener("click", () => {
+      if (window.startGoogleLogin) window.startGoogleLogin();
+      else statusMsg.textContent = "準備中です。数秒待ってからもう一度押してください。";
+    });
+    document.getElementById("mobile-menu-toggle").addEventListener("click", () => sidebar.classList.toggle("open"));
+    document.getElementById("quick-menu-btn").addEventListener("click", () => sidebar.classList.toggle("open"));
 
+    const toolLabels = { files: "ファイル共有", todos: "タスク管理（todoリスト）", notices: "運営連絡", rules: "運営ルール（規約）" };
     const toolPanels = {
       files: document.getElementById("tool-files"),
       todos: document.getElementById("tool-todos"),
@@ -860,223 +631,113 @@
       rules: document.getElementById("tool-rules")
     };
 
-    function openTool(toolName) {
-      Object.entries(toolPanels).forEach(([key, el]) => {
-        el.classList.toggle("active", key === toolName);
-      });
-      if (toolLabels[toolName]) {
-        currentPageTitle.textContent = "ホーム";
-        currentSubTitle.textContent = toolLabels[toolName];
-      }
+    function openTool(name) {
+      Object.entries(toolPanels).forEach(([k, el]) => el.classList.toggle("active", k === name));
+      if (toolLabels[name]) currentSubTitle.textContent = toolLabels[name];
       sidebar.classList.remove("open");
-      if (toolPanels[toolName]) {
-        toolPanels[toolName].scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      if (toolPanels[name]) toolPanels[name].scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    document.querySelectorAll('[data-section="overview"], #nav-home-btn').forEach((el) => {
+    document.querySelectorAll('[data-section="overview"], #nav-home-btn').forEach(el => {
       el.addEventListener("click", () => {
-        Object.values(toolPanels).forEach((panel) => panel.classList.remove("active"));
-        currentPageTitle.textContent = "ホーム";
+        Object.values(toolPanels).forEach(p => p.classList.remove("active"));
         currentSubTitle.textContent = "ステータス";
         sidebar.classList.remove("open");
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
+    document.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => openTool(b.dataset.tool)));
+    document.querySelectorAll("[data-close-tool]").forEach(b => b.addEventListener("click", () => {
+      Object.values(toolPanels).forEach(p => p.classList.remove("active"));
+      currentSubTitle.textContent = "ステータス";
+    }));
 
-    document.querySelectorAll("[data-tool]").forEach((btn) => {
-      btn.addEventListener("click", () => openTool(btn.dataset.tool));
-    });
-
-    document.querySelectorAll("[data-close-tool]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        Object.values(toolPanels).forEach((el) => el.classList.remove("active"));
-        currentSubTitle.textContent = "ステータス";
-      });
-    });
-
-    // ファイル共有（localStorage管理）
+    // ファイル共有・Todo・運営連絡（localStorage管理）
     const FILE_KEY = "dksv_portal_files_v1";
-    const fileForm = document.getElementById("file-form");
-    const fileList = document.getElementById("file-list");
     let filesData = JSON.parse(localStorage.getItem(FILE_KEY) || "[]");
-
     function renderFiles() {
-      fileList.innerHTML = "";
-      if (!filesData.length) {
-        fileList.innerHTML = '<li class="item-meta">登録された共有ファイルはありません。</li>';
-        return;
-      }
+      const list = document.getElementById("file-list");
+      list.innerHTML = filesData.length ? "" : '<li class="item-meta">登録された共有ファイルはありません。</li>';
       filesData.forEach((item, idx) => {
-        const li = document.createElement("li");
-        li.className = "item-row";
-        const a = document.createElement("a");
-        a.href = item.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.className = "item-link";
-        a.textContent = item.title;
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "del-btn";
-        del.textContent = "削除";
-        del.addEventListener("click", () => {
-          filesData.splice(idx, 1);
-          localStorage.setItem(FILE_KEY, JSON.stringify(filesData));
-          renderFiles();
-        });
-        li.append(a, del);
-        fileList.appendChild(li);
+        const li = document.createElement("li"); li.className = "item-row";
+        const a = document.createElement("a"); a.href = item.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.className = "item-link"; a.textContent = item.title;
+        const del = document.createElement("button"); del.type = "button"; del.className = "del-btn"; del.textContent = "削除";
+        del.addEventListener("click", () => { filesData.splice(idx, 1); localStorage.setItem(FILE_KEY, JSON.stringify(filesData)); renderFiles(); });
+        li.append(a, del); list.appendChild(li);
       });
     }
-
-    fileForm.addEventListener("submit", (e) => {
+    document.getElementById("file-form").addEventListener("submit", e => {
       e.preventDefault();
-      const title = document.getElementById("file-title").value.trim();
-      const url = document.getElementById("file-url").value.trim();
-      if (!title || !url) return;
-      filesData.unshift({ title, url });
-      localStorage.setItem(FILE_KEY, JSON.stringify(filesData));
-      fileForm.reset();
-      renderFiles();
+      filesData.unshift({ title: document.getElementById("file-title").value.trim(), url: document.getElementById("file-url").value.trim() });
+      localStorage.setItem(FILE_KEY, JSON.stringify(filesData)); e.target.reset(); renderFiles();
     });
 
-    // タスク管理 Todo（localStorage管理）
     const TODO_KEY = "dksv_portal_todos_v1";
-    const todoForm = document.getElementById("todo-form");
-    const todoList = document.getElementById("todo-list");
     let todosData = JSON.parse(localStorage.getItem(TODO_KEY) || "[]");
-
     function renderTodos() {
-      todoList.innerHTML = "";
-      if (!todosData.length) {
-        todoList.innerHTML = '<li class="item-meta">現在のタスクはありません。</li>';
-        return;
-      }
+      const list = document.getElementById("todo-list");
+      list.innerHTML = todosData.length ? "" : '<li class="item-meta">現在のタスクはありません。</li>';
       todosData.forEach((todo, idx) => {
-        const li = document.createElement("li");
-        li.className = "item-row";
-        const label = document.createElement("label");
-        label.style.display = "flex";
-        label.style.alignItems = "center";
-        label.style.gap = "8px";
-        label.style.cursor = "pointer";
-        label.style.flex = "1";
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = Boolean(todo.done);
-        cb.addEventListener("change", () => {
-          todosData[idx].done = cb.checked;
-          localStorage.setItem(TODO_KEY, JSON.stringify(todosData));
-          renderTodos();
-        });
-        const span = document.createElement("span");
-        span.textContent = todo.text;
-        if (todo.done) span.className = "todo-done";
+        const li = document.createElement("li"); li.className = "item-row";
+        const label = document.createElement("label"); label.style.cssText = "display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;";
+        const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = Boolean(todo.done);
+        cb.addEventListener("change", () => { todosData[idx].done = cb.checked; localStorage.setItem(TODO_KEY, JSON.stringify(todosData)); renderTodos(); });
+        const span = document.createElement("span"); span.textContent = todo.text; if (todo.done) span.className = "todo-done";
         label.append(cb, span);
-
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "del-btn";
-        del.textContent = "削除";
-        del.addEventListener("click", () => {
-          todosData.splice(idx, 1);
-          localStorage.setItem(TODO_KEY, JSON.stringify(todosData));
-          renderTodos();
-        });
-        li.append(label, del);
-        todoList.appendChild(li);
+        const del = document.createElement("button"); del.type = "button"; del.className = "del-btn"; del.textContent = "削除";
+        del.addEventListener("click", () => { todosData.splice(idx, 1); localStorage.setItem(TODO_KEY, JSON.stringify(todosData)); renderTodos(); });
+        li.append(label, del); list.appendChild(li);
       });
     }
-
-    todoForm.addEventListener("submit", (e) => {
+    document.getElementById("todo-form").addEventListener("submit", e => {
       e.preventDefault();
-      const input = document.getElementById("todo-input");
-      const text = input.value.trim();
-      if (!text) return;
-      todosData.unshift({ text, done: false });
-      localStorage.setItem(TODO_KEY, JSON.stringify(todosData));
-      input.value = "";
-      renderTodos();
+      const inp = document.getElementById("todo-input");
+      todosData.unshift({ text: inp.value.trim(), done: false });
+      localStorage.setItem(TODO_KEY, JSON.stringify(todosData)); inp.value = ""; renderTodos();
     });
 
-    // 運営連絡（localStorage管理）
     const NOTICE_KEY = "dksv_portal_notices_v1";
-    const noticeForm = document.getElementById("notice-form");
-    const noticeList = document.getElementById("notice-list");
     let noticesData = JSON.parse(localStorage.getItem(NOTICE_KEY) || "[]");
-
     function renderNotices() {
-      noticeList.innerHTML = "";
-      if (!noticesData.length) {
-        noticeList.innerHTML = '<li class="item-meta">運営連絡はまだありません。</li>';
-        return;
-      }
-      noticesData.forEach((notice, idx) => {
-        const li = document.createElement("li");
-        li.className = "item-row";
+      const list = document.getElementById("notice-list");
+      list.innerHTML = noticesData.length ? "" : '<li class="item-meta">運営連絡はまだありません。</li>';
+      noticesData.forEach((n, idx) => {
+        const li = document.createElement("li"); li.className = "item-row";
         const wrap = document.createElement("div");
-        const p = document.createElement("div");
-        p.textContent = notice.text;
-        const meta = document.createElement("div");
-        meta.className = "item-meta";
-        meta.textContent = notice.date;
-        wrap.append(p, meta);
-
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "del-btn";
-        del.textContent = "削除";
-        del.addEventListener("click", () => {
-          noticesData.splice(idx, 1);
-          localStorage.setItem(NOTICE_KEY, JSON.stringify(noticesData));
-          renderNotices();
-        });
-        li.append(wrap, del);
-        noticeList.appendChild(li);
+        const p = document.createElement("div"); p.textContent = n.text;
+        const m = document.createElement("div"); m.className = "item-meta"; m.textContent = n.date;
+        wrap.append(p, m);
+        const del = document.createElement("button"); del.type = "button"; del.className = "del-btn"; del.textContent = "削除";
+        del.addEventListener("click", () => { noticesData.splice(idx, 1); localStorage.setItem(NOTICE_KEY, JSON.stringify(noticesData)); renderNotices(); });
+        li.append(wrap, del); list.appendChild(li);
       });
     }
-
-    noticeForm.addEventListener("submit", (e) => {
+    document.getElementById("notice-form").addEventListener("submit", e => {
       e.preventDefault();
-      const input = document.getElementById("notice-input");
-      const text = input.value.trim();
-      if (!text) return;
+      const inp = document.getElementById("notice-input");
       const now = new Date().toLocaleString("ja-JP", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
-      noticesData.unshift({ text, date: now });
-      localStorage.setItem(NOTICE_KEY, JSON.stringify(noticesData));
-      input.value = "";
-      renderNotices();
+      noticesData.unshift({ text: inp.value.trim(), date: now });
+      localStorage.setItem(NOTICE_KEY, JSON.stringify(noticesData)); inp.value = ""; renderNotices();
     });
 
-    renderFiles();
-    renderTodos();
-    renderNotices();
+    renderFiles(); renderTodos(); renderNotices();
   </script>
 
   <script type="module">
-    const host = "www.gstatic." + "com";
-    const path = "/firebasejs/11.0.2/";
-    const base = "https://" + host + path;
+    const base = "https://www.gstatic.com/firebasejs/11.0.2/";
     const statusMsg = document.getElementById("status-msg");
-
-    Promise.all([
-      import(base + "firebase-app.js"),
-      import(base + "firebase-auth.js")
-    ]).then(([appMod, authMod]) => {
+    Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js")]).then(([appMod, authMod]) => {
       const firebaseConfig = {
         apiKey: "AIzaSyAePa8Mjvp4TstGl5LSj3nnug8uveWjzMo",
-        authDomain: "dksv-47636." + "firebaseapp." + "com",
+        authDomain: "dksv-47636.firebaseapp.com",
         projectId: "dksv-47636",
-        storageBucket: "dksv-47636." + "firebasestorage." + "app",
+        storageBucket: "dksv-47636.firebasestorage.app",
         messagingSenderId: "525900196089",
         appId: "1:525900196089:web:817b4db68562864d661a28"
       };
-
       const app = appMod.initializeApp(firebaseConfig);
       const auth = authMod.getAuth(app);
       const provider = new authMod.GoogleAuthProvider();
-
       const allowedEmails = [
         "daikonsv.mail@gmail.com",
         "hiam@mc-daikonsv.f5.si",
@@ -1086,22 +747,13 @@
         "shoshonkc@mc-daikonsv.f5.si",
         "admin@mc-daikonsv.f5.si"
       ];
-
       window.startGoogleLogin = async () => {
         statusMsg.style.color = "#2b6cb0";
         statusMsg.textContent = "Googleログイン画面を開いています...";
-        try {
-          await authMod.signInWithPopup(auth, provider);
-        } catch (err) {
-          statusMsg.style.color = "#e53e3e";
-          statusMsg.textContent = "ログイン失敗 (" + err.code + "): " + err.message;
-        }
+        try { await authMod.signInWithPopup(auth, provider); }
+        catch (err) { statusMsg.style.color = "#e53e3e"; statusMsg.textContent = "ログイン失敗 (" + err.code + "): " + err.message; }
       };
-
-      document.getElementById("logout-btn").addEventListener("click", () => {
-        authMod.signOut(auth);
-      });
-
+      document.getElementById("logout-btn").addEventListener("click", () => authMod.signOut(auth));
       authMod.onAuthStateChanged(auth, (user) => {
         if (user) {
           if (allowedEmails.includes(user.email)) {
@@ -1118,9 +770,7 @@
           document.getElementById("portal").style.display = "none";
         }
       });
-    }).catch((err) => {
-      statusMsg.textContent = "SDK読み込みエラー: " + err.message;
-    });
+    }).catch(err => { statusMsg.textContent = "SDK読み込みエラー: " + err.message; });
   </script>
 </body>
 </html>
