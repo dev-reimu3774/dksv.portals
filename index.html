@@ -55,13 +55,13 @@
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      background: #4285F4;
+      background: #5865F2;
       color: #fff;
       border: none;
       border-radius: 6px;
       margin-top: 8px;
     }
-    .login-btn:hover { background: #3367D6; }
+    .login-btn:hover { background: #4752C4; }
 
     /* 管理画面レイアウト */
     #portal { display: none; min-height: 100vh; }
@@ -364,8 +364,8 @@
   <div id="login-wrapper">
     <div class="login-box">
       <h2>だいこんサーバー 運営ログイン</h2>
-      <p style="color: #64748b; font-size: 13.5px;">許可された Google アカウントでログインしてください</p>
-      <button id="login-btn" class="login-btn" type="button">Google でログイン</button>
+      <p style="color: #64748b; font-size: 13.5px;">許可された Discord アカウントでログインしてください</p>
+      <button id="discord-login-btn" class="login-btn" type="button">Discord でログイン</button>
       <p id="status-msg" style="color: #dc2626; font-size: 13.5px; margin-top: 14px; word-break: break-all;"></p>
     </div>
   </div>
@@ -430,11 +430,11 @@
                 </div>
                 <div class="status-row">
                   <div class="status-label">ドメイン ：</div>
-                  <div class="status-value">mc-daikonsv.f5.si</div>
+                  <div class="status-value">portals.mc-daikonsv.f5.si</div>
                 </div>
                 <div class="status-row">
                   <div class="status-label">認証基盤 ：</div>
-                  <div class="status-value">Firebase Auth (dksv-47636)</div>
+                  <div class="status-value">Discord OAuth2 (Cloudflare Workers)</div>
                 </div>
                 <div class="status-row">
                   <div class="status-label">管理パネル ：</div>
@@ -582,15 +582,52 @@
   </div>
 
   <script>
-    // ★ここをご自身の Cloudflare Workers のURLに書き換えてください
-    const DISCORD_WORKER_URL = "https://discord-menber-count.daikonsv-mail.workers.dev/";
+    const WORKER_BASE = "https://discord-menber-count.daikonsv-mail.workers.dev";
     const MEMBER_GOAL = 100;
+    const SESSION_KEY = "dksv_dc_session";
 
+    const statusMsg = document.getElementById("status-msg");
+    const sidebar = document.getElementById("sidebar");
+    const currentSubTitle = document.getElementById("current-sub-title");
+
+    // Discord OAuth2 ログイン・戻り処理
+    document.getElementById("discord-login-btn").addEventListener("click", () => {
+      location.href = `${WORKER_BASE}/login`;
+    });
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("error") === "forbidden") {
+      statusMsg.style.color = "#dc2626";
+      statusMsg.textContent = `権限なし: ${params.get("name") || "このアカウント"} は許可されていません。`;
+      history.replaceState(null, "", location.pathname);
+    } else if (params.get("dc_login") === "ok") {
+      const userName = params.get("user") || "運営メンバー";
+      const uid = params.get("uid") || "";
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ userName, uid }));
+      history.replaceState(null, "", location.pathname);
+    }
+
+    const savedSession = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+    if (savedSession) {
+      document.getElementById("login-wrapper").style.display = "none";
+      document.getElementById("portal").style.display = "block";
+      document.getElementById("user-name").textContent = `${savedSession.userName} (ID: ${savedSession.uid})`;
+    } else {
+      document.getElementById("login-wrapper").style.display = "flex";
+      document.getElementById("portal").style.display = "none";
+    }
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
+    });
+
+    // Discord サーバー人数取得
     async function fetchDiscordMemberCount() {
       const statusEl = document.getElementById("dc-bot-status");
       try {
         statusEl.textContent = "取得中...";
-        const res = await fetch(DISCORD_WORKER_URL, { cache: "no-store" });
+        const res = await fetch(WORKER_BASE, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         const total = Number(data.total ?? 0);
@@ -613,13 +650,6 @@
     setInterval(fetchDiscordMemberCount, 5 * 60 * 1000);
 
     // UI・メニュー制御
-    const statusMsg = document.getElementById("status-msg");
-    const sidebar = document.getElementById("sidebar");
-    const currentSubTitle = document.getElementById("current-sub-title");
-    document.getElementById("login-btn").addEventListener("click", () => {
-      if (window.startGoogleLogin) window.startGoogleLogin();
-      else statusMsg.textContent = "準備中です。数秒待ってからもう一度押してください。";
-    });
     document.getElementById("mobile-menu-toggle").addEventListener("click", () => sidebar.classList.toggle("open"));
     document.getElementById("quick-menu-btn").addEventListener("click", () => sidebar.classList.toggle("open"));
 
@@ -721,56 +751,6 @@
     });
 
     renderFiles(); renderTodos(); renderNotices();
-  </script>
-
-  <script type="module">
-    const base = "https://www.gstatic.com/firebasejs/11.0.2/";
-    const statusMsg = document.getElementById("status-msg");
-    Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js")]).then(([appMod, authMod]) => {
-      const firebaseConfig = {
-        apiKey: "AIzaSyAePa8Mjvp4TstGl5LSj3nnug8uveWjzMo",
-        authDomain: "dksv-47636.firebaseapp.com",
-        projectId: "dksv-47636",
-        storageBucket: "dksv-47636.firebasestorage.app",
-        messagingSenderId: "525900196089",
-        appId: "1:525900196089:web:817b4db68562864d661a28"
-      };
-      const app = appMod.initializeApp(firebaseConfig);
-      const auth = authMod.getAuth(app);
-      const provider = new authMod.GoogleAuthProvider();
-      const allowedEmails = [
-        "daikonsv.mail@gmail.com",
-        "hiam@mc-daikonsv.f5.si",
-        "yuta@mc-daikonsv.f5.si",
-        "kiba@mc-daikonsv.f5.si",
-        "legge@mc-daikonsv.f5.si",
-        "shoshonkc@mc-daikonsv.f5.si",
-        "admin@mc-daikonsv.f5.si"
-      ];
-      window.startGoogleLogin = async () => {
-        statusMsg.style.color = "#2b6cb0";
-        statusMsg.textContent = "Googleログイン画面を開いています...";
-        try { await authMod.signInWithPopup(auth, provider); }
-        catch (err) { statusMsg.style.color = "#e53e3e"; statusMsg.textContent = "ログイン失敗 (" + err.code + "): " + err.message; }
-      };
-      document.getElementById("logout-btn").addEventListener("click", () => authMod.signOut(auth));
-      authMod.onAuthStateChanged(auth, (user) => {
-        if (user) {
-          if (allowedEmails.includes(user.email)) {
-            document.getElementById("login-wrapper").style.display = "none";
-            document.getElementById("portal").style.display = "block";
-            document.getElementById("user-name").textContent = user.displayName + " (" + user.email + ")";
-          } else {
-            authMod.signOut(auth);
-            statusMsg.style.color = "#e53e3e";
-            statusMsg.textContent = "権限なし: " + user.email + " は許可リストに登録されていません。";
-          }
-        } else {
-          document.getElementById("login-wrapper").style.display = "flex";
-          document.getElementById("portal").style.display = "none";
-        }
-      });
-    }).catch(err => { statusMsg.textContent = "SDK読み込みエラー: " + err.message; });
   </script>
 </body>
 </html>
