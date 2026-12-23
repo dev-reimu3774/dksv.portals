@@ -229,6 +229,73 @@
     .status-label { padding: 11px 14px; color: var(--text-sub); background: #fafbfd; border-right: 1px solid #eef2f6; }
     .status-value { padding: 11px 14px; color: var(--text-main); font-weight: 500; word-break: break-all; }
 
+    /* 業務打刻コントロール */
+    .shift-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .shift-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .shift-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .shift-start { background: #0f766e; }
+    .shift-start:hover:not(:disabled) { background: #115e59; }
+    .shift-end { background: #b91c1c; }
+    .shift-end:hover:not(:disabled) { background: #991b1b; }
+
+    .shift-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+    .shift-badge.working { background: #dcfce7; color: #166534; }
+    .shift-badge.idle { background: #e2e8f0; color: #334155; }
+
+    .shift-log-box {
+      margin-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 8px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+    .shift-log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+    .shift-log-item:last-child { margin-bottom: 0; }
+    .shift-log-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    .shift-del-btn {
+      font-family: inherit;
+      font-size: 11px;
+      padding: 2px 7px;
+      border: none;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #334155;
+      cursor: pointer;
+    }
+    .shift-del-btn:hover { background: #cbd5e1; }
+
     .progress-track { margin-top: 6px; height: 8px; background: #e2e8f0; border-radius: 2px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: #0b2c59; transition: width 0.25s ease; }
 
@@ -422,8 +489,40 @@
           <div class="dashboard-grid">
             <!-- 左カラム：ポータル＆Discordサーバー情報 -->
             <div>
-              <h2 class="section-heading">運営ポータル情報</h2>
+              <h2 class="section-heading">
+                <span>運営ポータル情報</span>
+                <button type="button" id="export-shift-csv-btn" class="mini-action-btn">打刻CSV出力</button>
+              </h2>
               <div class="status-card">
+                <div class="status-row">
+                  <div class="status-label">業務ステータス ：</div>
+                  <div class="status-value">
+                    <span class="shift-badge idle" id="shift-badge">未出勤</span>
+                    <span id="shift-elapsed-text">経過 00:00:00</span>
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">業務打刻 ：</div>
+                  <div class="status-value">
+                    <div class="shift-controls">
+                      <button type="button" id="shift-start-btn" class="shift-btn shift-start">業務開始</button>
+                      <button type="button" id="shift-end-btn" class="shift-btn shift-end" disabled>業務終了</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">本日の勤務合計 ：</div>
+                  <div class="status-value" id="shift-today-total">0時間00分</div>
+                </div>
+                <div class="status-row">
+                  <div class="status-label">勤務記録ログ ：</div>
+                  <div class="status-value">
+                    <div class="item-meta" id="shift-active-info">現在の開始時刻：なし</div>
+                    <div id="shift-log-list" class="shift-log-box">
+                      <div class="item-meta">まだ記録はありません。</div>
+                    </div>
+                  </div>
+                </div>
                 <div class="status-row">
                   <div class="status-label">ポータル状態 ：</div>
                   <div class="status-value">稼働中（HTTPS 認証有効）</div>
@@ -621,6 +720,172 @@
       sessionStorage.removeItem(SESSION_KEY);
       location.reload();
     });
+
+    // 業務開始・業務終了の打刻管理（ユーザーIDごとにlocalStorage保存）
+    const SHIFT_KEY = `dksv_shift_logs_v1_${savedSession?.uid || "guest"}`;
+    let shiftState = JSON.parse(localStorage.getItem(SHIFT_KEY) || "null") || {
+      activeStart: null,
+      logs: []
+    };
+
+    function saveShiftState() {
+      localStorage.setItem(SHIFT_KEY, JSON.stringify(shiftState));
+    }
+
+    function formatDateKey(ms) {
+      const d = new Date(ms);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDateTime(ms) {
+      return new Date(ms).toLocaleString("ja-JP", {
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    function formatDurationHMS(ms) {
+      const sec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function formatDurationHM(ms) {
+      const totalMin = Math.max(0, Math.floor(ms / 60000));
+      const h = Math.floor(totalMin / 60);
+      const m = String(totalMin % 60).padStart(2, "0");
+      return `${h}時間${m}分`;
+    }
+
+    function renderShiftUI() {
+      const badge = document.getElementById("shift-badge");
+      const elapsedEl = document.getElementById("shift-elapsed-text");
+      const startBtn = document.getElementById("shift-start-btn");
+      const endBtn = document.getElementById("shift-end-btn");
+      const activeInfoEl = document.getElementById("shift-active-info");
+      const todayTotalEl = document.getElementById("shift-today-total");
+      const logListEl = document.getElementById("shift-log-list");
+
+      const now = Date.now();
+      const todayKey = formatDateKey(now);
+      let todayMs = 0;
+
+      shiftState.logs.forEach(item => {
+        if (formatDateKey(item.start) === todayKey) {
+          todayMs += Math.max(0, item.end - item.start);
+        }
+      });
+
+      if (shiftState.activeStart) {
+        const currentElapsed = now - shiftState.activeStart;
+        if (formatDateKey(shiftState.activeStart) === todayKey) {
+          todayMs += currentElapsed;
+        }
+        badge.textContent = "業務中";
+        badge.className = "shift-badge working";
+        elapsedEl.textContent = `経過 ${formatDurationHMS(currentElapsed)}`;
+        startBtn.disabled = true;
+        endBtn.disabled = false;
+        activeInfoEl.textContent = `現在の開始時刻：${formatDateTime(shiftState.activeStart)}`;
+      } else {
+        badge.textContent = "未出勤";
+        badge.className = "shift-badge idle";
+        elapsedEl.textContent = "経過 00:00:00";
+        startBtn.disabled = false;
+        endBtn.disabled = true;
+        activeInfoEl.textContent = "現在の開始時刻：なし";
+      }
+
+      todayTotalEl.textContent = formatDurationHM(todayMs);
+
+      if (!shiftState.logs.length) {
+        logListEl.innerHTML = '<div class="item-meta">まだ記録はありません。</div>';
+        return;
+      }
+
+      logListEl.innerHTML = "";
+      shiftState.logs.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "shift-log-item";
+
+        const text = document.createElement("span");
+        const dur = formatDurationHM(item.end - item.start);
+        text.textContent = `${formatDateTime(item.start)} 〜 ${formatDateTime(item.end)}（${dur}）`;
+
+        const actions = document.createElement("div");
+        actions.className = "shift-log-actions";
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "shift-del-btn";
+        delBtn.textContent = "削除";
+        delBtn.addEventListener("click", () => {
+          shiftState.logs.splice(idx, 1);
+          saveShiftState();
+          renderShiftUI();
+        });
+
+        actions.appendChild(delBtn);
+        row.append(text, actions);
+        logListEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("shift-start-btn").addEventListener("click", () => {
+      if (shiftState.activeStart) return;
+      shiftState.activeStart = Date.now();
+      saveShiftState();
+      renderShiftUI();
+    });
+
+    document.getElementById("shift-end-btn").addEventListener("click", () => {
+      if (!shiftState.activeStart) return;
+      const end = Date.now();
+      shiftState.logs.unshift({
+        user: savedSession?.userName || "運営メンバー",
+        uid: savedSession?.uid || "",
+        start: shiftState.activeStart,
+        end
+      });
+      shiftState.activeStart = null;
+      saveShiftState();
+      renderShiftUI();
+    });
+
+    document.getElementById("export-shift-csv-btn").addEventListener("click", () => {
+      const lines = ["ユーザー名,ユーザーID,開始日時,終了日時,勤務時間(分)"];
+      shiftState.logs.forEach(item => {
+        const mins = Math.round((item.end - item.start) / 60000);
+        const escape = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        lines.push([
+          escape(item.user),
+          escape(item.uid),
+          escape(formatDateTime(item.start)),
+          escape(formatDateTime(item.end)),
+          mins
+        ].join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `daikon-shift-logs-${formatDateKey(Date.now())}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderShiftUI();
+    setInterval(() => {
+      if (shiftState.activeStart) renderShiftUI();
+    }, 1000);
 
     // Discord サーバー人数取得
     async function fetchDiscordMemberCount() {
